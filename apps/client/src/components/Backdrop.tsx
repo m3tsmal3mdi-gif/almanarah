@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Animated, Platform, Pressable, StyleSheet } from "react-native";
 
+import { useReducedMotion } from "../theme/motion";
 import { motion, veil } from "../theme/tokens";
+import { overlayCurve } from "./overlay";
 
 export interface BackdropProps {
   /** Whether the overlay is shown; the veil arrives and leaves with it. */
@@ -27,6 +29,8 @@ const isWeb = Platform.OS === "web";
 export function Backdrop({ visible, progress, onPress, label, testID }: BackdropProps) {
   // On the web the veil starts clear and changes on the next frame, so the transition runs.
   const [shown, setShown] = useState(false);
+  // On the web the blur follows the user's request to reduce motion too.
+  const still = useReducedMotion() !== false;
   useEffect(() => {
     if (!isWeb) return;
     const frame = requestAnimationFrame(() => {
@@ -39,7 +43,12 @@ export function Backdrop({ visible, progress, onPress, label, testID }: Backdrop
   return (
     <Animated.View style={[StyleSheet.absoluteFill, isWeb ? null : { opacity: progress }]}>
       <Pressable
-        style={[styles.backdrop, isWeb ? (shown ? styles.webShown : styles.webHidden) : null]}
+        style={[
+          styles.backdrop,
+          isWeb
+            ? [shown ? styles.webShown : styles.webHidden, still ? null : styles.webMotion]
+            : null,
+        ]}
         onPress={onPress}
         accessibilityLabel={label}
         aria-hidden
@@ -59,14 +68,13 @@ const styles = StyleSheet.create({
   webHidden: {
     backgroundColor: "transparent",
     backdropFilter: "blur(0px)",
-    transitionProperty: "backdrop-filter, background-color",
-    transitionDuration: `${String(motion.overlayDuration)}ms`,
-    transitionTimingFunction: "ease-out",
   },
   webShown: {
     backdropFilter: `blur(${String(veil.blur)}px)`,
+  },
+  webMotion: {
     transitionProperty: "backdrop-filter, background-color",
     transitionDuration: `${String(motion.overlayDuration)}ms`,
-    transitionTimingFunction: "ease-out",
+    transitionTimingFunction: `cubic-bezier(${overlayCurve.join(", ")})`,
   },
 });

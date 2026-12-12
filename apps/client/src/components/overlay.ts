@@ -4,7 +4,9 @@ import { Animated, Easing, Platform } from "react-native";
 import { useReducedMotion } from "../theme/motion";
 import { motion } from "../theme/tokens";
 
-const easing = Easing.bezier(0.22, 0.61, 0.36, 1);
+/** The one easing curve of the overlays, shared by the CSS blur transition on the web. */
+export const overlayCurve = [0.22, 0.61, 0.36, 1] as const;
+const easing = Easing.bezier(...overlayCurve);
 
 /**
  * The single motion of the client's overlays, the bottom sheet and the dropdown (central core,

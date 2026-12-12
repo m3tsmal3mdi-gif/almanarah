@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Animated, Modal, StyleSheet, useWindowDimensions } from "react-native";
+import { Animated, Modal, Platform, StyleSheet, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, radius, shadow, size, space } from "../theme/tokens";
@@ -54,7 +54,7 @@ export function Dropdown({
       <Animated.View
         style={[
           styles.panel,
-          side === "start" ? { start: space.md } : { end: space.md },
+          edge(side),
           {
             top: insets.top + space.xxl + space.lg,
             width: Math.min(size.dropdown, width - 2 * space.md),
@@ -70,6 +70,17 @@ export function Dropdown({
       </Animated.View>
     </Modal>
   );
+}
+
+/**
+ * The panel's horizontal place. On the web the Modal is rendered outside the page's `dir="rtl"`
+ * flow, where react-native-web resolves start/end from the left; the client is Arabic only
+ * (article 19), so the start is the right there. Native platforms run in RTL and resolve start/end
+ * themselves.
+ */
+function edge(side: "start" | "end") {
+  if (Platform.OS !== "web") return side === "start" ? { start: space.md } : { end: space.md };
+  return side === "start" ? { right: space.md } : { left: space.md };
 }
 
 const styles = StyleSheet.create({
