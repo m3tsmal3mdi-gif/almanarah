@@ -1,19 +1,10 @@
-import { Modal, Pressable, StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Pressable, StyleSheet, View } from "react-native";
 
-import { AppText, Backdrop } from "../components";
+import { AppText, Dropdown } from "../components";
+import { EmptyRow } from "./EmptyRow";
 import { interfaceName } from "../portal/PortalHeader";
 import { usePortal } from "../portal/PortalLayout";
-import {
-  borderWidth,
-  colors,
-  fontFamily,
-  opacity,
-  radius,
-  shadow,
-  size,
-  space,
-} from "../theme/tokens";
+import { borderWidth, colors, fontFamily, opacity, radius, size, space } from "../theme/tokens";
 import { Icon, type IconName } from "./icons";
 import { studentTexts, type ModuleKey } from "./student-texts";
 
@@ -42,62 +33,85 @@ export function StudentMenu({
   subtitle: string;
 }) {
   const { session } = usePortal();
-  const insets = useSafeAreaInsets();
   const name = session.name ?? interfaceName(session.role);
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-      <Backdrop onPress={onClose} label={studentTexts.menu.open} testID="student-menu-backdrop" />
-      <View
-        style={[styles.panel, { top: insets.top + space.xxl + space.lg }]}
-        testID="student-menu"
-        role="menu"
-      >
-        <View style={styles.card}>
-          <View style={styles.avatar}>
-            <AppText style={styles.avatarText}>{name.charAt(0)}</AppText>
-          </View>
-          <View style={styles.flex}>
-            <AppText variant="label" numberOfLines={1}>
-              {name}
-            </AppText>
-            <AppText variant="caption" tone="muted">
-              {subtitle}
-            </AppText>
-          </View>
+    <Dropdown
+      open={open}
+      onClose={onClose}
+      closeLabel={studentTexts.menu.open}
+      side="start"
+      testID="student-menu"
+    >
+      <View style={styles.card}>
+        <View style={styles.avatar}>
+          <AppText style={styles.avatarText}>{name.charAt(0)}</AppText>
         </View>
-        {items.map((item, index) => (
-          <Pressable
-            key={item.key}
-            role="menuitem"
-            testID={`menu-${item.key}`}
-            onPress={() => {
-              onClose();
-              onChoose(item.key);
-            }}
-            style={({ pressed }) => [
-              styles.item,
-              index === 1 && styles.separated,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Icon name={item.icon} color={colors.textMuted} />
-            <AppText style={styles.flex}>{studentTexts.modules[item.key].title}</AppText>
-          </Pressable>
-        ))}
+        <View style={styles.flex}>
+          <AppText variant="label" numberOfLines={1}>
+            {name}
+          </AppText>
+          <AppText variant="caption" tone="muted">
+            {subtitle}
+          </AppText>
+        </View>
+      </View>
+      {items.map((item, index) => (
         <Pressable
+          key={item.key}
           role="menuitem"
-          testID="menu-sign-out"
+          testID={`menu-${item.key}`}
           onPress={() => {
             onClose();
-            onSignOut();
+            onChoose(item.key);
           }}
-          style={({ pressed }) => [styles.item, styles.separated, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.item,
+            index === 1 && styles.separated,
+            pressed && styles.pressed,
+          ]}
         >
-          <Icon name="logout" color={colors.danger} />
-          <AppText style={[styles.flex, styles.danger]}>{studentTexts.menu.signOut}</AppText>
+          <Icon name={item.icon} color={colors.textMuted} />
+          <AppText style={styles.flex}>{studentTexts.modules[item.key].title}</AppText>
         </Pressable>
+      ))}
+      <Pressable
+        role="menuitem"
+        testID="menu-sign-out"
+        onPress={() => {
+          onClose();
+          onSignOut();
+        }}
+        style={({ pressed }) => [styles.item, styles.separated, pressed && styles.pressed]}
+      >
+        <Icon name="logout" color={colors.danger} />
+        <AppText style={[styles.flex, styles.danger]}>{studentTexts.menu.signOut}</AppText>
+      </Pressable>
+    </Dropdown>
+  );
+}
+
+/**
+ * The announcements that drop from the bell at the left of the header (12-12-2026). The
+ * notifications core is not built yet, so it says «لا توجد بيانات» (article 33).
+ */
+export function NotificationsPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Dropdown
+      open={open}
+      onClose={onClose}
+      closeLabel={studentTexts.menu.notifications}
+      side="end"
+      role="region"
+      label={studentTexts.menu.notifications}
+      testID="student-notifications"
+    >
+      <View style={styles.panelHeader}>
+        <AppText variant="label">{studentTexts.menu.notifications}</AppText>
       </View>
-    </Modal>
+      <View style={styles.panelBody}>
+        <EmptyRow />
+      </View>
+    </Dropdown>
   );
 }
 
@@ -161,18 +175,12 @@ export function NotificationsButton({ onPress }: { onPress: () => void }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: opacity.pressed },
-  panel: {
-    position: "absolute",
-    right: space.md,
-    left: space.md,
-    maxWidth: 360,
-    alignSelf: "flex-end",
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    paddingBottom: space.sm,
-    overflow: "hidden",
-    boxShadow: shadow.md,
+  panelHeader: {
+    padding: space.md,
+    borderBottomWidth: borderWidth.thin,
+    borderBottomColor: colors.border,
   },
+  panelBody: { paddingHorizontal: space.md, paddingTop: space.sm },
   card: {
     flexDirection: "row",
     alignItems: "center",

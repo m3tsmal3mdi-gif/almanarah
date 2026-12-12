@@ -91,10 +91,12 @@ export interface DesignTokens {
     readonly headerLogo: number;
     readonly logo: number;
     readonly sideNav: number;
+    readonly dropdown: number;
     readonly brandPanel: number;
     readonly form: number;
   };
   readonly motion: {
+    readonly overlayDuration: number;
     readonly enterDuration: number;
   };
 }
@@ -286,6 +288,8 @@ export const size = Object.freeze({
   logo: 72,
   /** عرض التنقل الجانبي للبوابة في الجهاز اللوحي والكمبيوتر. */
   sideNav: 240,
+  /** أقصى عرض للقائمة المنسدلة من الشريط العلوي (☰ والجرس). */
+  dropdown: 360,
   /** أقل عرض للوحة الهوية حين تكون بجانب لوحة الدخول في الكمبيوتر. */
   brandPanel: 360,
   /** أقصى عرض لبطاقة النموذج، لتبقى الأسطر مقروءة. */
@@ -297,6 +301,11 @@ export const size = Object.freeze({
  * من إعدادات جهازه.
  */
 export const motion = Object.freeze({
+  /**
+   * ظهور الستارة السفلية والقائمة المنسدلة واختفاؤهما: الخلفية المغبّشة والستارة تتحركان معاً
+   * بإيقاع واحد هادئ (12-12-2026).
+   */
+  overlayDuration: 280,
   /** ظهور البطاقة عند فتح الشاشة. */
   enterDuration: 600,
 } as const satisfies DesignTokens["motion"]);

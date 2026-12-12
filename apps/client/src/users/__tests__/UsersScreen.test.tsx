@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react-native";
 
 import { ApiError, NetworkError } from "../../auth/api";
 import { SessionProvider } from "../../auth/session";
@@ -210,7 +210,10 @@ describe("UsersScreen", () => {
     expect(
       await screen.findByText("مُنح دور «المعلم» لـ New.Teacher@example.org."),
     ).toBeOnTheScreen();
-    expect(screen.queryByTestId("grant-submit")).toBeNull();
+    // The sheet slides away before it leaves the screen.
+    await waitFor(() => {
+      expect(screen.queryByTestId("grant-submit")).toBeNull();
+    });
     expect(listCalls()).toHaveLength(2);
   });
 
@@ -279,7 +282,10 @@ describe("UsersScreen", () => {
     await act(async () => {
       await fireEvent.press(screen.getByRole("button", { name: "إلغاء" }));
     });
-    expect(screen.queryByTestId("revoke-submit")).toBeNull();
+    // The sheet slides away before it leaves the screen.
+    await waitFor(() => {
+      expect(screen.queryByTestId("revoke-submit")).toBeNull();
+    });
     expect(mockApiRequest).not.toHaveBeenCalledWith(
       expect.stringContaining("/roles/"),
       expect.anything(),
