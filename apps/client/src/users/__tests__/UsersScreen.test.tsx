@@ -280,7 +280,10 @@ describe("UsersScreen", () => {
       );
     });
     await act(async () => {
-      await fireEvent.press(screen.getByRole("button", { name: "إلغاء" }));
+      // No cancel button: a press outside the sheet cancels.
+      await fireEvent.press(
+        screen.getByTestId("bottom-sheet-backdrop", { includeHiddenElements: true }),
+      );
     });
     // The sheet slides away before it leaves the screen.
     await waitFor(() => {

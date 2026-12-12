@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Animated,
   Modal,
+  PanResponder,
   Platform,
   ScrollView,
   StyleSheet,
@@ -13,7 +14,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { breakpoints, colors, radius, shadow, space } from "../theme/tokens";
 import { AppText } from "./AppText";
 import { Backdrop } from "./Backdrop";
-import { Button } from "./Button";
 import { useOverlay } from "./overlay";
 
 export interface BottomSheetProps {
@@ -21,7 +21,7 @@ export interface BottomSheetProps {
   onClose: () => void;
   title: string;
   children?: ReactNode;
-  /** Label of the close button. */
+  /** Spoken name of the press-outside area, which closes the sheet. */
   closeLabel?: string;
 }
 
@@ -30,7 +30,8 @@ export interface BottomSheetProps {
  * article 11 bis). It rises from the bottom edge on every device, as in the approved design
  * (12-12-2026); on wide screens it keeps a readable width, centred. The blurred veil and the sheet
  * arrive and leave together in one rhythm (`useOverlay`).
- * It closes with the close button, a press outside it, the Android back button, or Escape on web.
+ * It has no close button (12-12-2026): it closes when its grip or title is dragged down, on a press
+ * outside it, the Android back button, Escape on web, or the VoiceOver escape gesture.
  */
 export function BottomSheet({
   visible,
@@ -49,7 +50,39 @@ export function BottomSheet({
   if (visible && (shown.title !== title || shown.children !== children)) {
     setShown({ title, children });
   }
-  const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [height, 0] });
+  // Dragging the grip down follows the finger; far or fast enough, the sheet closes.
+  const [drag] = useState(() => new Animated.Value(0));
+  const [dragger] = useState(() =>
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderMove: (_, g) => {
+        drag.setValue(Math.max(0, g.dy));
+      },
+      onPanResponderRelease: (_, g) => {
+        if (g.dy > closeDistance || g.vy > closeSpeed) {
+          closeRef.current();
+        } else {
+          Animated.spring(drag, {
+            toValue: 0,
+            useNativeDriver: Platform.OS !== "web",
+          }).start();
+        }
+      },
+    }),
+  );
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+  // The next opening starts from the resting place.
+  useEffect(() => {
+    if (!mounted) drag.setValue(0);
+  }, [mounted, drag]);
+  const translateY = Animated.add(
+    progress.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }),
+    drag,
+  );
 
   return (
     <Modal
@@ -78,24 +111,34 @@ export function BottomSheet({
           aria-modal={isWeb ? undefined : true}
           aria-label={isWeb ? undefined : title}
           accessibilityViewIsModal
+          // iOS VoiceOver's escape gesture.
+          onAccessibilityEscape={onClose}
           testID="bottom-sheet"
           style={[
             styles.sheet,
             { paddingBottom: space.lg + insets.bottom, transform: [{ translateY }] },
           ]}
         >
-          <View style={styles.grip} aria-hidden />
-          <AppText variant="heading">{visible ? title : shown.title}</AppText>
-          {/* Long content scrolls inside the sheet; the title and close button stay. */}
+          {/* The grip and the title: dragging them down closes the sheet. */}
+          <View style={styles.top} {...dragger.panHandlers}>
+            <View style={styles.gripArea} testID="bottom-sheet-grip">
+              <View style={styles.grip} />
+            </View>
+            <AppText variant="heading">{visible ? title : shown.title}</AppText>
+          </View>
+          {/* Long content scrolls inside the sheet; the grip and title stay. */}
           <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
             {visible ? children : shown.children}
           </ScrollView>
-          <Button label={closeLabel} onPress={onClose} variant="secondary" />
         </Animated.View>
       </View>
     </Modal>
   );
 }
+
+/** Pixels or speed of a downward drag that close the sheet. */
+const closeDistance = 80;
+const closeSpeed = 0.5;
 
 const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: "flex-end", alignItems: "center" },
@@ -112,6 +155,14 @@ const styles = StyleSheet.create({
     boxShadow: shadow.md,
   },
   // The handle at the top edge that marks a sheet risen from below.
+  // A wide, tall touch area around the small grip, easy to catch with a finger.
+  top: { gap: space.md },
+  gripArea: {
+    alignSelf: "stretch",
+    alignItems: "center",
+    paddingVertical: space.sm,
+    marginBottom: -space.sm,
+  },
   grip: {
     alignSelf: "center",
     width: space.xxl,

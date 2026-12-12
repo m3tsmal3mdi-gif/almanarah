@@ -176,7 +176,12 @@ describe("StudentHome (P03-01)", () => {
     await fireEvent.press(screen.getByTestId("menu-profile"));
     const profile = screen.getByTestId("student-profile");
     expect(within(profile).getByText("اسم تجريبي")).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText("إغلاق"));
+    await fireEvent.press(
+      screen.getByTestId("bottom-sheet-backdrop", { includeHiddenElements: true }),
+    );
+    await waitFor(() => {
+      expect(screen.queryByTestId("bottom-sheet")).toBeNull();
+    });
     await fireEvent.press(screen.getByTestId("student-menu-button"));
     await fireEvent.press(screen.getByTestId("menu-attendance"));
     expect(screen.getAllByText("لا توجد بيانات").length).toBeGreaterThan(0);
