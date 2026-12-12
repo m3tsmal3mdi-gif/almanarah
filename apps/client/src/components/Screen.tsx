@@ -49,6 +49,11 @@ export interface ScreenAction {
 export interface ScreenProps {
   /** Screen title: tells the user where they are (article 24). */
   title: string;
+  /**
+   * Keeps the title for screen readers only, for a page whose design shows none (the student's
+   * single page, 12-12-2026).
+   */
+  titleHidden?: boolean;
   status?: ScreenStatus;
   /** Overrides the default heading of a non-ready state. */
   stateTitle?: string;
@@ -73,6 +78,7 @@ const allEdges: readonly Edge[] = ["top", "bottom", "left", "right"];
  */
 export function Screen({
   title,
+  titleHidden,
   status = "ready",
   stateTitle,
   stateMessage,
@@ -90,7 +96,9 @@ export function Screen({
         contentContainerStyle={[styles.scroll, scrollByDevice[deviceClass]]}
       >
         <View style={[styles.page, pageByDevice[deviceClass]]}>
-          <AppText variant="title">{title}</AppText>
+          <AppText variant="title" style={titleHidden === true ? styles.hiddenTitle : undefined}>
+            {title}
+          </AppText>
           {status === "ready" ? (
             children
           ) : (
@@ -169,6 +177,14 @@ export function StatePanel({ status, title, message, action }: StatePanelProps) 
 }
 
 const styles = StyleSheet.create({
+  // Visually hidden, still announced (the usual clip technique).
+  hiddenTitle: {
+    position: "absolute",
+    width: 1,
+    height: 1,
+    overflow: "hidden",
+    opacity: 0,
+  },
   safeArea: { flex: 1, backgroundColor: colors.background },
   // The scroll view paints the background itself too, so it never depends on what lies behind it.
   scrollView: { flex: 1, backgroundColor: colors.background },

@@ -15,12 +15,21 @@ export const studentTexts = {
       `${String(count)} ${count === 1 ? "سنة" : count === 2 ? "سنتان" : count <= 10 ? "سنوات" : "سنة"}`,
     terms: (count: number) =>
       `${String(count)} ${count === 1 ? "فصل" : count === 2 ? "فصلان" : count <= 10 ? "فصول" : "فصلًا"}`,
+    /** The departments of a stage («9 علوم», the supervisor's notes, 12-12-2026). */
+    departments: (count: number) =>
+      `${String(count)} ${count === 1 ? "علم" : count === 2 ? "علمان" : count <= 10 ? "علوم" : "علمًا"}`,
+    status: { done: "مكتملة", current: "جارٍ الآن", upcoming: "قادمة" },
     subjects: (count: number) =>
       `${String(count)} ${count === 1 ? "مادة" : count === 2 ? "مادتان" : count <= 10 ? "مواد" : "مادة"}`,
   },
   stageSheet: {
     tabDepartments: "الأقسام والمواد",
     tabPlan: "الخطة الدراسية",
+    /** The supervisor's notes, 12-12-2026. */
+    tabTerm: "هذا الفصل",
+    subject: "المادة",
+    continuous: "مستمر",
+    oneTerm: "فصل واحد",
     books: "الكتب",
   },
   tasks: {
@@ -28,19 +37,21 @@ export const studentTexts = {
   },
   /**
    * The menu beside the institute's name, in the supervisor's order (12-12-2026): the profile,
-   * attendance, evaluations and announcements. The Quran and Sunnah belong to the formative
+   * attendance, exams and announcements, then sign-out in red. The Quran and Sunnah belong to the formative
    * stage, and tasks and the timetable to «مهامي الآن» and the stages, so they are not here.
    */
   modules: {
     profile: { title: "الملف الشخصي" },
     attendance: { title: "الحضور والغياب" },
-    exams: { title: "التقييمات والاختبارات" },
+    exams: { title: "الاختبارات" },
     announcements: { title: "الإعلانات والتنبيهات" },
   },
   menu: {
     /** Accessible name of the ☰ button; not written on screen. */
     open: "القائمة",
     signOut: "تسجيل الخروج",
+    /** «طالب — المرحلة التكوينية» under the student's name. */
+    student: "طالب",
   },
   profile: {
     academic: "بيانات الحساب",

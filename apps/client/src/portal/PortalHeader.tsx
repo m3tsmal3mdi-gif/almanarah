@@ -80,6 +80,7 @@ export function PortalHeader({
         importantForAccessibility="no-hide-descendants"
       />
       <View style={styles.identity}>
+        {menu}
         <Image
           source={logo}
           style={styles.logo}
@@ -93,7 +94,6 @@ export function PortalHeader({
             {signInTexts.brand.nameSub}
           </AppText>
         </View>
-        {menu}
       </View>
       {menu === undefined ? (
         <View style={[styles.user, phone && styles.userPhone]}>

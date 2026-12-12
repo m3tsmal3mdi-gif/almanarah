@@ -109,10 +109,12 @@ describe("StudentHome (P03-01)", () => {
   it("shows the stages of the plan entered in the system, with the user's token", async () => {
     answer(plan);
     await renderHome();
-    const journey = await screen.findByTestId("student-journey");
-    expect(within(journey).getByText("مرحلة أ")).toBeTruthy();
-    expect(within(journey).getByText("مرحلة ب")).toBeTruthy();
-    expect(screen.getByText("1 سنة · 1 فصل · 1 مادة")).toBeTruthy();
+    expect(await screen.findByText("مرحلة أ")).toBeTruthy();
+    expect(screen.getByText("مرحلة ب")).toBeTruthy();
+    expect(screen.getByText("1 سنة · 1 فصل · 1 علم")).toBeTruthy();
+    // No progress is recorded: no status, no percentage.
+    expect(screen.queryByText("مكتملة")).toBeNull();
+    expect(screen.queryByText("جارٍ الآن")).toBeNull();
     expect(mockApiRequest).toHaveBeenCalledWith("/v1/academic/plan", { token: "stored-token" });
   });
 
@@ -127,56 +129,53 @@ describe("StudentHome (P03-01)", () => {
     await fireEvent.press(screen.getByRole("tab", { name: "الخطة الدراسية" }));
     expect(screen.getByText("سنة أ")).toBeTruthy();
     expect(screen.getByText("فصل أ")).toBeTruthy();
+    expect(screen.getByText("✓")).toBeTruthy();
+    // The current term is not recorded outside the demo.
+    await fireEvent.press(screen.getByRole("tab", { name: "هذا الفصل" }));
+    expect(screen.getAllByText("لا توجد بيانات").length).toBeGreaterThan(0);
   });
 
   it("invents nothing: no tasks and an empty journey without a plan", async () => {
     answer({ stages: [], departments: [] });
     await renderHome();
-    const journey = await screen.findByTestId("student-journey");
-    expect(within(journey).getByText("لا توجد بيانات")).toBeTruthy();
-    expect(within(screen.getByTestId("student-tasks")).getByText("لا توجد بيانات")).toBeTruthy();
+    expect(await screen.findByTestId("student-tasks")).toBeTruthy();
+    expect(screen.getAllByText("لا توجد بيانات")).toHaveLength(2);
   });
 
   it("has no navigation bar, no header sign-out and no quick access", async () => {
     answer(plan);
     await renderHome();
-    await screen.findByTestId("student-journey");
+    await screen.findByText("مرحلة أ");
+    expect(screen.queryByText("رحلتك العلمية")).toBeNull();
     expect(screen.queryByTestId(/^portal-nav-/)).toBeNull();
     expect(screen.queryByText("تسجيل الخروج")).toBeNull();
     expect(screen.queryByText("الوصول السريع")).toBeNull();
   });
 
-  it("opens the menu beside the name: profile with sign-out, then modules without data", async () => {
+  it("opens the menu beside the name: profile, then modules without data", async () => {
     answer(plan);
     await renderHome();
     await fireEvent.press(await screen.findByTestId("student-menu-button"));
     const menu = screen.getByTestId("student-menu");
-    for (const title of [
-      "الملف الشخصي",
-      "الحضور والغياب",
-      "التقييمات والاختبارات",
-      "الإعلانات والتنبيهات",
-    ]) {
+    for (const title of ["الملف الشخصي", "الحضور والغياب", "الاختبارات", "الإعلانات والتنبيهات"]) {
       expect(within(menu).getByText(title)).toBeTruthy();
     }
     expect(within(menu).queryByText("القرآن الكريم")).toBeNull();
     await fireEvent.press(screen.getByTestId("menu-profile"));
     const profile = screen.getByTestId("student-profile");
     expect(within(profile).getByText("اسم تجريبي")).toBeTruthy();
-    expect(screen.getByTestId("student-sign-out")).toBeTruthy();
     await fireEvent.press(screen.getByLabelText("إغلاق"));
     await fireEvent.press(screen.getByTestId("student-menu-button"));
     await fireEvent.press(screen.getByTestId("menu-attendance"));
     expect(screen.getAllByText("لا توجد بيانات").length).toBeGreaterThan(0);
   });
 
-  it("signs out from the profile", async () => {
+  it("signs out from the last item of the menu", async () => {
     answer(plan);
     await renderHome();
     await fireEvent.press(await screen.findByTestId("student-menu-button"));
-    await fireEvent.press(screen.getByTestId("menu-profile"));
     mockApiRequest.mockResolvedValueOnce(undefined);
-    await fireEvent.press(screen.getByTestId("student-sign-out"));
+    await fireEvent.press(screen.getByTestId("menu-sign-out"));
     await waitFor(() => {
       expect(mockApiRequest).toHaveBeenCalledWith(
         "/v1/identity/sign-out",
@@ -194,7 +193,7 @@ describe("StudentHome (P03-01)", () => {
     expect(await screen.findByText("حدث خطأ")).toBeTruthy();
     answer(plan);
     await fireEvent.press(screen.getByText("المحاولة مرة أخرى"));
-    expect(await screen.findByTestId("student-journey")).toBeTruthy();
+    expect(await screen.findByText("مرحلة أ")).toBeTruthy();
   });
 
   it("asks for the session again when the plan answers 401", async () => {

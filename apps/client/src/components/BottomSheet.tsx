@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useDeviceClass } from "../theme/layout";
-import { breakpoints, colors, opacity, radius, shadow, space } from "../theme/tokens";
+import { breakpoints, colors, radius, shadow, space } from "../theme/tokens";
 import { AppText } from "./AppText";
 import { Button } from "./Button";
 
@@ -72,7 +72,10 @@ export function BottomSheet({
           ]}
         >
           <AppText variant="heading">{title}</AppText>
-          <View style={styles.body}>{children}</View>
+          {/* Long content scrolls inside the sheet; the title and close button stay. */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
+            {children}
+          </ScrollView>
           <Button label={closeLabel} onPress={onClose} variant="secondary" />
         </View>
       </View>
@@ -84,8 +87,15 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   rootPhone: { justifyContent: "flex-end" },
   rootWide: { justifyContent: "center", alignItems: "center", padding: space.xl },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: colors.text, opacity: opacity.backdrop },
+  // The page behind stays visible but blurred, not darkened (supervisor's notes, 12-12-2026).
+  // Native platforms have no backdrop blur, so they keep a light veil.
+  backdrop: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: "rgba(250, 246, 236, 0.35)",
+    ...(Platform.OS === "web" ? ({ backdropFilter: "blur(6px)" } as object) : {}),
+  },
   sheet: {
+    maxHeight: "90%",
     backgroundColor: colors.surface,
     padding: space.lg,
     gap: space.md,
@@ -97,5 +107,6 @@ const styles = StyleSheet.create({
     borderTopEndRadius: radius.lg,
   },
   sheetWide: { width: "100%", maxWidth: breakpoints.tablet, borderRadius: radius.lg },
+  scroll: { flexGrow: 0 },
   body: { gap: space.sm },
 });
