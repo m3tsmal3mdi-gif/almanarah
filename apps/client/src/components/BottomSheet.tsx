@@ -4,6 +4,7 @@ import {
   Modal,
   PanResponder,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -11,6 +12,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { a11y } from "../theme/a11y";
 import { breakpoints, colors, radius, shadow, space } from "../theme/tokens";
 import { AppText } from "./AppText";
 import { Backdrop } from "./Backdrop";
@@ -21,7 +23,7 @@ export interface BottomSheetProps {
   onClose: () => void;
   title: string;
   children?: ReactNode;
-  /** Spoken name of the press-outside area, which closes the sheet. */
+  /** Name of the close button that only screen readers and keyboards find. */
   closeLabel?: string;
 }
 
@@ -31,7 +33,8 @@ export interface BottomSheetProps {
  * (12-12-2026); on wide screens it keeps a readable width, centred. The blurred veil and the sheet
  * arrive and leave together in one rhythm (`useOverlay`).
  * It has no close button (12-12-2026): it closes when its grip or title is dragged down, on a press
- * outside it, the Android back button, Escape on web, or the VoiceOver escape gesture.
+ * outside it, the Android back button, Escape on web, the VoiceOver escape gesture, or a close
+ * button that only screen readers and keyboards find.
  */
 export function BottomSheet({
   visible,
@@ -120,6 +123,17 @@ export function BottomSheet({
           ]}
         >
           {/* The grip and the title: dragging them down closes the sheet. */}
+          {/*
+            Screen readers and keyboards cannot drag: a close button only they find (article 23),
+            first in the sheet. It shows nothing on screen (12-12-2026).
+          */}
+          <Pressable
+            role="button"
+            accessibilityLabel={closeLabel}
+            onPress={onClose}
+            style={a11y.visuallyHidden}
+            testID="bottom-sheet-close"
+          />
           <View style={styles.top} {...dragger.panHandlers}>
             <View style={styles.gripArea} testID="bottom-sheet-grip">
               <View style={styles.grip} />

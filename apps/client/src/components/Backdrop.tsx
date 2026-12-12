@@ -53,6 +53,7 @@ export function Backdrop({ visible, progress, onPress, label, testID }: Backdrop
         accessibilityLabel={label}
         aria-hidden
         tabIndex={-1}
+        focusable={false}
         importantForAccessibility="no"
         testID={testID}
       />
