@@ -1,5 +1,7 @@
 export { AppText, type AppTextProps, type AppTextTone, type AppTextVariant } from "./AppText";
 export { Backdrop, type BackdropProps } from "./Backdrop";
+export { Dropdown, type DropdownProps } from "./Dropdown";
+export { useOverlay } from "./overlay";
 export { BottomSheet, type BottomSheetProps } from "./BottomSheet";
 export { Button, busyAnnouncement, type ButtonProps, type ButtonVariant } from "./Button";
 export {

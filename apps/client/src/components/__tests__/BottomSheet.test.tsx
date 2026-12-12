@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
 import { AppText } from "../AppText";
 import { BottomSheet } from "../BottomSheet";
@@ -43,7 +43,10 @@ describe("BottomSheet", () => {
     await render(<Harness />);
     await fireEvent.press(screen.getByRole("button", { name: "فتح" }));
     await fireEvent.press(screen.getByRole("button", { name: "إغلاق" }));
-    expect(screen.queryByText("محتوى النافذة")).not.toBeOnTheScreen();
+    // The sheet slides away before it leaves the screen.
+    await waitFor(() => {
+      expect(screen.queryByText("محتوى النافذة")).not.toBeOnTheScreen();
+    });
   });
 
   it("closes when the backdrop is pressed", async () => {
@@ -52,7 +55,9 @@ describe("BottomSheet", () => {
     await fireEvent.press(
       screen.getByTestId("bottom-sheet-backdrop", { includeHiddenElements: true }),
     );
-    expect(screen.queryByText("محتوى النافذة")).not.toBeOnTheScreen();
+    await waitFor(() => {
+      expect(screen.queryByText("محتوى النافذة")).not.toBeOnTheScreen();
+    });
   });
 
   it("closes on the system back request (Android back button, Escape on web)", async () => {

@@ -156,8 +156,11 @@ describe("StudentHome (P03-01)", () => {
     answer(plan);
     await renderHome();
     await fireEvent.press(await screen.findByTestId("student-notifications-button"));
-    expect(screen.getByText("الإعلانات والتنبيهات")).toBeTruthy();
-    expect(screen.getAllByText("لا توجد بيانات").length).toBeGreaterThan(0);
+    const panel = screen.getByTestId("student-notifications");
+    expect(within(panel).getByText("الإعلانات والتنبيهات")).toBeTruthy();
+    expect(within(panel).getByText("لا توجد بيانات")).toBeTruthy();
+    // A dropdown from the bell, not a bottom sheet.
+    expect(screen.queryByTestId("bottom-sheet")).toBeNull();
   });
 
   it("opens the menu beside the name: profile, then modules without data", async () => {

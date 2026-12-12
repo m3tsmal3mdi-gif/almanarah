@@ -15,7 +15,12 @@ import { PortalNav } from "./PortalNav";
 import { PortalPage } from "./PortalPage";
 import { ModuleSheet } from "../student/ModuleSheet";
 import { studentSubtitle } from "../student/progress";
-import { MenuButton, NotificationsButton, StudentMenu } from "../student/StudentMenu";
+import {
+  MenuButton,
+  NotificationsButton,
+  NotificationsPanel,
+  StudentMenu,
+} from "../student/StudentMenu";
 import type { ModuleKey } from "../student/student-texts";
 import { portalTexts } from "./portal-texts";
 
@@ -50,6 +55,7 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
   const [switchTo, setSwitchTo] = useState<Role | null>(null);
   // The student's menu and the module it opened (12-12-2026).
   const [menuOpen, setMenuOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [module, setModule] = useState<ModuleKey | null>(null);
 
   if (state.status === "checking") {
@@ -128,7 +134,7 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
             student ? (
               <NotificationsButton
                 onPress={() => {
-                  setModule("announcements");
+                  setNotificationsOpen(true);
                 }}
               />
             ) : undefined
@@ -173,6 +179,12 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
               subtitle={studentSubtitle()}
               onSignOut={() => {
                 leave(null);
+              }}
+            />
+            <NotificationsPanel
+              open={notificationsOpen}
+              onClose={() => {
+                setNotificationsOpen(false);
               }}
             />
             <ModuleSheet

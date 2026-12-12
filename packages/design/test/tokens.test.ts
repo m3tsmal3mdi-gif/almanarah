@@ -61,8 +61,9 @@ const contract = {
   veil: ["color", "blur"],
   // Added by T01-10: the approved sign-in design (D-024).
   // T01-12 added headerLogo and sideNav to size: the portal shell.
-  size: ["icon", "headerLogo", "logo", "sideNav", "brandPanel", "form"],
-  motion: ["enterDuration"],
+  // P03-07 added size.dropdown and motion.overlayDuration: the overlays core.
+  size: ["icon", "headerLogo", "logo", "sideNav", "dropdown", "brandPanel", "form"],
+  motion: ["enterDuration", "overlayDuration"],
 } as const;
 
 // Compile-time check: the exported values together have the DesignTokens shape.

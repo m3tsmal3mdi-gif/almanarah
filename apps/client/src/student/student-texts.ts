@@ -37,7 +37,7 @@ export const studentTexts = {
   },
   /**
    * The modules, opened in the bottom sheet. The ☰ menu holds four entries in the supervisor's
-   * order (12-12-2026): the profile, attendance and exams, then sign-out in red. Announcements open
+   * order (12-12-2026): the profile, attendance and exams, then sign-out in red. Announcements drop
    * from the bell at the left of the header instead (12-12-2026). The Quran and Sunnah belong to the formative
    * stage, and tasks and the timetable to «مهامي الآن» and the stages, so they are not here.
    */
@@ -45,7 +45,6 @@ export const studentTexts = {
     profile: { title: "الملف الشخصي" },
     attendance: { title: "الحضور والغياب" },
     exams: { title: "الاختبارات" },
-    announcements: { title: "الإعلانات والتنبيهات" },
   },
   menu: {
     /** Accessible name of the ☰ button; not written on screen. */
