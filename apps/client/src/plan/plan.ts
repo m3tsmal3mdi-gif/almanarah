@@ -166,8 +166,17 @@ export function subjectsById(plan: Plan): Map<string, PlanSubject> {
 }
 
 /** Counts shown on a stage card: only what the plan holds, never a fixed number. */
-export function stageCounts(stage: PlanStage): { years: number; terms: number; subjects: number } {
+export function stageCounts(
+  stage: PlanStage,
+  plan?: Plan,
+): { years: number; terms: number; subjects: number; departments: number } {
   const terms = stage.years.flatMap((year) => year.terms);
   const subjects = new Set(terms.flatMap((term) => term.offerings.map((o) => o.subjectId)));
-  return { years: stage.years.length, terms: terms.length, subjects: subjects.size };
+  const departments =
+    plan === undefined
+      ? 0
+      : plan.departments.filter((department) =>
+          department.subjects.some((subject) => subjects.has(subject.id)),
+        ).length;
+  return { years: stage.years.length, terms: terms.length, subjects: subjects.size, departments };
 }

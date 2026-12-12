@@ -1,6 +1,7 @@
 import { Platform } from "react-native";
 
 import { isRole, type Role } from "../auth/roles";
+import type { Plan } from "../plan/plan";
 import demoPlan from "./demo-plan.json";
 
 /**
@@ -156,4 +157,38 @@ export function demoAnswer(
     default:
       return { body: undefined };
   }
+}
+
+/**
+ * Made-up progress for the demo student: the first stage done, the second under way in its first
+ * term. Only the demo shows progress; the system does not record any yet.
+ */
+export function demoProgress(plan: Plan): {
+  currentStageId: string | null;
+  currentTermId: string | null;
+  stages: Record<string, number>;
+  subjects: Record<string, number>;
+} {
+  const [first, second] = plan.stages;
+  const firstTerm = second?.years[0]?.terms[0];
+  const stages: Record<string, number> = {};
+  if (first) stages[first.id] = 100;
+  if (second) stages[second.id] = 15;
+  const subjects: Record<string, number> = {};
+  const samples = [60, 42, 35, 100, 50, 30, 20, 45];
+  firstTerm?.offerings.forEach((offering, index) => {
+    subjects[offering.subjectId] = samples[index % samples.length] ?? 0;
+  });
+  return {
+    currentStageId: second?.id ?? null,
+    currentTermId: firstTerm?.id ?? null,
+    stages,
+    subjects,
+  };
+}
+
+/** The demo student's current stage, for the menu. */
+export function demoCurrentStageName(): string | null {
+  const id = demoProgress(demoPlan).currentStageId;
+  return demoPlan.stages.find((stage) => stage.id === id)?.name ?? null;
 }

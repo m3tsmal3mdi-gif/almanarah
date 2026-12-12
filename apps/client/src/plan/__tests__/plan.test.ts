@@ -89,6 +89,7 @@ describe("parsePlan (P03-01)", () => {
       years: 2,
       terms: 3,
       subjects: 2,
+      departments: 0,
     });
   });
 });

@@ -14,6 +14,7 @@ import { interfaceName, PortalHeader } from "./PortalHeader";
 import { PortalNav } from "./PortalNav";
 import { PortalPage } from "./PortalPage";
 import { ModuleSheet } from "../student/ModuleSheet";
+import { studentSubtitle } from "../student/progress";
 import { MenuButton, StudentMenu } from "../student/StudentMenu";
 import type { ModuleKey } from "../student/student-texts";
 import { portalTexts } from "./portal-texts";
@@ -160,16 +161,15 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
                 setMenuOpen(false);
               }}
               onChoose={setModule}
+              subtitle={studentSubtitle()}
+              onSignOut={() => {
+                leave(null);
+              }}
             />
             <ModuleSheet
               module={module}
-              signingOut={signingOut}
               onClose={() => {
                 setModule(null);
-              }}
-              onSignOut={() => {
-                setModule(null);
-                leave(null);
               }}
             />
           </>

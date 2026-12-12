@@ -1,69 +1,300 @@
 {
   "stages": [
     {
-      "id": "e9069341-7272-4779-8b46-23f8ca226df3",
+      "id": "bb50c31e-68d3-5f5f-bdd8-b9267be0bccb",
       "name": "المرحلة التحضيرية",
       "position": 0,
       "note": null,
       "years": []
     },
     {
-      "id": "199fbebf-5bb3-4e87-947e-aff2d37d3192",
+      "id": "42b43f39-b91d-561e-9630-d9e4ab3b013f",
       "name": "المرحلة التكوينية",
       "position": 1,
       "note": null,
       "years": [
         {
-          "id": "5b1f2a9b-639a-4112-8a15-71b54e4c0aaf",
-          "stageId": "199fbebf-5bb3-4e87-947e-aff2d37d3192",
-          "name": "سنة 1",
+          "id": "6a409f4e-964d-5e79-ad34-db1d64c5a78a",
+          "stageId": "42b43f39-b91d-561e-9630-d9e4ab3b013f",
+          "name": "السنة الأولى",
           "position": 0,
           "note": null,
           "terms": [
             {
-              "id": "12a48263-9fee-49bb-b22c-a14e9ceeb8ca",
-              "yearId": "5b1f2a9b-639a-4112-8a15-71b54e4c0aaf",
-              "name": "فصل 1",
+              "id": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+              "yearId": "6a409f4e-964d-5e79-ad34-db1d64c5a78a",
+              "name": "الفصل الأول",
               "position": 0,
               "note": null,
               "offerings": [
                 {
-                  "id": "e6b2497b-34df-43e3-9b02-45f80eed6c85",
-                  "termId": "12a48263-9fee-49bb-b22c-a14e9ceeb8ca",
-                  "subjectId": "4c408bb8-a57b-4921-b586-6ee7577a13bd",
+                  "id": "3954c944-1a94-532a-bf1b-768b670db89e",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "cdce7e5b-89ac-5979-aaf8-99a8b87bd905",
                   "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "0679459e-53fb-54b6-853d-a3f23d6f9c09",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "ea2f541e-87b1-5909-a6ba-4e1f98abbcbe",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "adfdf2e0-71d6-5451-8df7-d1621cc94323",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "1015955e-0133-5e9b-be38-b83ca0986ecf",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "2cd39a4e-d895-5652-af3d-32ab77a612c7",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "c7e51595-e0bb-58dd-b49b-08361f143b35",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "fbf87c03-67c8-578e-b92a-7ea41d7fef87",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "e6108523-749a-59f4-be5a-33f13df5e2e1",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "d8868050-edbb-5379-8268-a68413b0cf90",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "5880c4a1-675c-51e2-990a-7d5c8988ee02",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "a47d5f9c-3129-57d4-9794-14d39bf7fbb4",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "41dc19d0-f19e-5049-bafe-4dfd0a11704f",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "a0ae026b-3993-5f6f-8d48-7d02deb3b6b3",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "36f8b622-901a-5d59-994f-58dbd893f55e",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "b3c8ff94-eed7-5cd0-87df-7267d15fa442",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 10,
+                  "note": null
+                },
+                {
+                  "id": "44ee1912-874b-561a-ae91-a3ca4d006deb",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 11,
+                  "note": null
+                },
+                {
+                  "id": "0b372f69-7c37-5f0b-ae4d-be5cb5eb4a50",
+                  "termId": "503b75ec-05d8-52f4-a000-9a5fc2085999",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 12,
                   "note": null
                 }
               ]
             },
             {
-              "id": "03ae3fbc-a7a3-4780-8af4-188aca3ddb4a",
-              "yearId": "5b1f2a9b-639a-4112-8a15-71b54e4c0aaf",
-              "name": "فصل 2",
+              "id": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+              "yearId": "6a409f4e-964d-5e79-ad34-db1d64c5a78a",
+              "name": "الفصل الثاني",
               "position": 1,
               "note": null,
               "offerings": [
                 {
-                  "id": "fe4c7fe2-34cb-4561-8609-a327e590d5cc",
-                  "termId": "03ae3fbc-a7a3-4780-8af4-188aca3ddb4a",
-                  "subjectId": "07471b44-bde5-46d5-bd05-2aff400a5ebe",
+                  "id": "2995992b-cc46-517d-b705-a53ba596fda8",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
                   "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "adcb9cb3-6d77-55cb-99f8-cb87d8ebaf28",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "088605f5-32a2-54b5-8946-c86d62e5ad67",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "9b0a89ce-cae7-5662-b116-15ae5ce4fe46",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "3124c82a-e09d-510f-973d-792a138e6ac8",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "f5c19e94-091b-5700-aafd-b24ea7a33767",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "e7a2bebb-44d0-5f60-a4df-cacac264e4ab",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "145c6762-b128-53ec-bd97-d5fc67c04ef3",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "54783938-086b-5540-80e4-590e569e0bf8",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "2923824c-99c4-51fd-a017-ecda84f048e5",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "36f8b622-901a-5d59-994f-58dbd893f55e",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "f5a74473-625a-5ca3-97fb-2afc94486472",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "bcb38361-5974-5511-b2d1-f84016006314",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "aa8ef60c-6a6a-5b7a-ae0c-4bbad1c09efa",
+                  "termId": "75716ee6-51e3-5af6-8ce6-a0f097e009c9",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 10,
                   "note": null
                 }
               ]
             },
             {
-              "id": "d4ef4565-e2bf-44a7-b604-a26b7d0ea6b3",
-              "yearId": "5b1f2a9b-639a-4112-8a15-71b54e4c0aaf",
-              "name": "فصل 3",
+              "id": "ed198530-a28d-5900-b05d-01873b7f114f",
+              "yearId": "6a409f4e-964d-5e79-ad34-db1d64c5a78a",
+              "name": "الفصل الصيفي",
               "position": 2,
               "note": null,
               "offerings": [
                 {
-                  "id": "4ff18b9e-85ec-4eb0-8007-ebbba33ef544",
-                  "termId": "d4ef4565-e2bf-44a7-b604-a26b7d0ea6b3",
-                  "subjectId": "865057d8-cd13-44f7-8c46-631bee03e4a1",
+                  "id": "8dc2a64d-0044-5ebb-ba32-78e3a254085f",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
                   "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "24a9028b-621f-57e6-81cf-c0561a2e67fa",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "414c8536-f675-51ee-84c7-05c85f587cc3",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "0d772c46-d48c-50ea-9f65-405e60884dc9",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "2342ca66-b421-5589-90ae-ed58de3be3d0",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "f3643fbe-704c-5647-8a66-9788a155b51a",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "c7333504-69fd-5bb5-9f9f-d29e1e172116",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "6dc05c84-261c-50ce-9f10-fe5c897e1db9",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "a4326706-e8f9-5eff-a86a-502c90a114b9",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "1310fb51-804d-5fac-af3d-d5af98ae8d3f",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "36f8b622-901a-5d59-994f-58dbd893f55e",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "caffdca8-0d99-54bc-9386-0999ebbfca52",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "3d87f65e-b006-593e-afc6-77ed8a719548",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "53c05582-7094-5b05-af11-2d7886c5659f",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "52c7a7c7-1e35-50ae-94f7-f4d19eba60ea",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 10,
+                  "note": null
+                },
+                {
+                  "id": "73d1d357-1fc0-5e59-8c36-a3d9c995317b",
+                  "termId": "ed198530-a28d-5900-b05d-01873b7f114f",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 11,
                   "note": null
                 }
               ]
@@ -71,56 +302,779 @@
           ]
         },
         {
-          "id": "05fcfc7c-910b-4441-88e0-3b063577dfc5",
-          "stageId": "199fbebf-5bb3-4e87-947e-aff2d37d3192",
-          "name": "سنة 2",
+          "id": "f0a58a95-7475-523f-b3f9-1270b8235b2a",
+          "stageId": "42b43f39-b91d-561e-9630-d9e4ab3b013f",
+          "name": "السنة الثانية",
           "position": 1,
           "note": null,
           "terms": [
             {
-              "id": "1a382228-2478-4e1c-a80c-812359dec0d7",
-              "yearId": "05fcfc7c-910b-4441-88e0-3b063577dfc5",
-              "name": "فصل 1",
+              "id": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+              "yearId": "f0a58a95-7475-523f-b3f9-1270b8235b2a",
+              "name": "الفصل الأول",
               "position": 0,
               "note": null,
               "offerings": [
                 {
-                  "id": "ce900622-3395-4885-b543-8c940fb6aadd",
-                  "termId": "1a382228-2478-4e1c-a80c-812359dec0d7",
-                  "subjectId": "07471b44-bde5-46d5-bd05-2aff400a5ebe",
+                  "id": "e4318dfc-de65-51fc-9a5a-62cdf9b3f673",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
                   "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "c148b7ed-bfa6-524d-a39c-50031b36f1af",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "5bfc62a8-c834-5409-bfac-b7e4cd365d50",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "385de10d-a0d4-57a7-b25c-3ec027e20792",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "df5953da-4e8f-5f1c-a906-5d604621691a",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "2aa946c1-769b-52a7-b4fd-83046bcb52c5",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "2342ca66-b421-5589-90ae-ed58de3be3d0",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "4ab7d58f-bb0e-5984-8215-3d36ed54c15d",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "f5f8ab17-7c2e-56f2-aeb2-ac9565799a18",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "e2b0e6ec-05ae-53ce-9933-9538cb691c44",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "a4326706-e8f9-5eff-a86a-502c90a114b9",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "6e3bc240-4a36-5487-99eb-1b9feb63ee60",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "0441ebd4-abb3-5ea4-a326-914795f649b8",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "53c05582-7094-5b05-af11-2d7886c5659f",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "b2cf41bc-f1a1-56f2-a7fe-ea5f9cda600c",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 10,
+                  "note": null
+                },
+                {
+                  "id": "f79c7502-b9c6-5431-b005-e8521958a70c",
+                  "termId": "3bbaded6-b5d1-51e1-85ca-49c8a248c35c",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 11,
                   "note": null
                 }
               ]
             },
             {
-              "id": "99931d6a-4d14-49de-a8eb-fcd2e0d1d835",
-              "yearId": "05fcfc7c-910b-4441-88e0-3b063577dfc5",
-              "name": "فصل 2",
+              "id": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+              "yearId": "f0a58a95-7475-523f-b3f9-1270b8235b2a",
+              "name": "الفصل الثاني",
               "position": 1,
               "note": null,
               "offerings": [
                 {
-                  "id": "c215984f-4aa1-440c-9eca-04c2b20d2908",
-                  "termId": "99931d6a-4d14-49de-a8eb-fcd2e0d1d835",
-                  "subjectId": "865057d8-cd13-44f7-8c46-631bee03e4a1",
+                  "id": "4f7fda58-bc93-5a0a-ba73-d8479500ac3e",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
                   "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "a99ed803-0047-5fd4-b00d-8e6201f77193",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "f9f9c017-15d4-52b9-88ab-136035e4780b",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "83b184b4-7d70-5bd1-b53e-75331af782fd",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "a69f1b10-0023-57e7-8baa-1392f8c22537",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "90e7d04f-8853-50df-9cf7-11a60082e151",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "7b12cac0-b7a7-5967-8220-70e24b0def4a",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "ab2e39cc-5a21-5a40-af35-eb48a8c6da55",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "b6dc979f-e83a-5b98-a4c6-e5e1ab7b8423",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "2ec1fe87-de3b-517b-a5b9-05da186db78f",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "0bd83939-6049-5b32-ac21-7387d00f8222",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "53c05582-7094-5b05-af11-2d7886c5659f",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "721c6afb-d856-5153-9f14-216927ba92ce",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "bd0ee3d4-316a-54b4-9725-10e726a6fdd8",
+                  "termId": "d01d77f5-104a-5807-88d7-64d4f1f5600f",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 10,
                   "note": null
                 }
               ]
             },
             {
-              "id": "c52086a2-3adc-491f-8c1b-cc01e7909d38",
-              "yearId": "05fcfc7c-910b-4441-88e0-3b063577dfc5",
-              "name": "فصل 3",
+              "id": "be52253b-3052-5a79-9da2-c25a7826f15b",
+              "yearId": "f0a58a95-7475-523f-b3f9-1270b8235b2a",
+              "name": "الفصل الصيفي",
               "position": 2,
               "note": null,
               "offerings": [
                 {
-                  "id": "b4856a30-92a7-48ce-9ffb-434701975c1f",
-                  "termId": "c52086a2-3adc-491f-8c1b-cc01e7909d38",
-                  "subjectId": "8f2e31b2-3063-49cf-89ee-7e543f1ae9cc",
+                  "id": "555d815a-b11b-5156-9b6e-4210650ae09c",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
                   "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "cc40e381-6322-547d-b397-9dfead79f982",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "49d85a8b-f4a6-5571-bf55-bb8f550f9bf7",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "76772b2a-dd76-565f-b45e-3d7911c36b54",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "22d91551-90ec-58b1-bc4f-8dab445cf8f6",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "e5af3f2b-122f-58fc-a22c-b9d3ecf8a252",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "d25ffa06-993e-54af-88bb-1e0cb34ee46f",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "3f1a66b6-bdfa-58d7-850a-7cfe65aed7d7",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "59dabcc6-b0ba-53a8-ab33-dac9b691d7e4",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "eb185d89-0b72-5707-96a6-0c274c0cdeb7",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "2c113e51-64d3-5493-8548-aeaf273a0c38",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "c0025980-f237-53de-a54c-c1186bb6c580",
+                  "termId": "be52253b-3052-5a79-9da2-c25a7826f15b",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 9,
+                  "note": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3c952d8e-a31d-50ef-9e5a-729472370aae",
+          "stageId": "42b43f39-b91d-561e-9630-d9e4ab3b013f",
+          "name": "السنة الثالثة",
+          "position": 2,
+          "note": null,
+          "terms": [
+            {
+              "id": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+              "yearId": "3c952d8e-a31d-50ef-9e5a-729472370aae",
+              "name": "الفصل الأول",
+              "position": 0,
+              "note": null,
+              "offerings": [
+                {
+                  "id": "63e21bc1-54cf-5056-8a69-1c1be24d2a0b",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "68ddae4f-087e-576d-bcaf-b922e1ea27e5",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "ffba80d4-5c08-52f3-adf0-997f642df796",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "b798a308-81f4-5e02-b9b2-faceccb922e1",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "94cb1a8e-22b6-56b5-9b73-4e4e12c3e120",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "658d0ec3-ef55-5d73-8a96-b91b33153369",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "0a7428bd-642a-5d85-b284-4167c7f638c4",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "08ce671c-f436-51b5-b1a7-6ecb75749553",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "7171d04e-3ed5-5132-869f-2888c829b353",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "e987c216-c4be-5e4e-85d0-aec2d158417e",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "ddac7676-cc7b-5858-8151-91aa26e07ae8",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "d72f34ae-40bc-5427-9d31-070da89067bf",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "89c72807-61a2-55c6-8f36-449cfc6222a0",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "128731a8-1d13-532b-b815-84df70a85557",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "c99c7d69-e0e9-5a39-8dc2-dfef164be493",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 10,
+                  "note": null
+                },
+                {
+                  "id": "1bdc1213-6ca1-5ce0-9263-ad64469e74b9",
+                  "termId": "1a5635a3-f8a3-5057-b83b-1cabfb926898",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 11,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "id": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+              "yearId": "3c952d8e-a31d-50ef-9e5a-729472370aae",
+              "name": "الفصل الثاني",
+              "position": 1,
+              "note": null,
+              "offerings": [
+                {
+                  "id": "f1cbb8ab-06d3-5845-8bc4-2241e68887c0",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "bf436106-7768-5fac-a352-5e9ae4b551f6",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "a112d702-7a0e-5ed6-8d04-1204ce16e05f",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "f31bce68-6359-5c4e-a5eb-fb34433819bc",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "3806737f-2aed-5f61-8f81-38dc66c82d16",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "06b7175d-4788-5086-85d5-a673a8571ab7",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "a326c7e2-dbf1-59ef-b558-15d905eab271",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "33b26c28-3a2a-5382-8d60-f2ccb3ca3f02",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "d4ad3449-681f-56b3-af5b-afe538a443a7",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "4cdc968f-e12d-5405-9a51-cf8cece9c4e3",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "89c72807-61a2-55c6-8f36-449cfc6222a0",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "6d5cfc7a-b535-5313-a386-bbe570bb242e",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "305af0fb-d796-57b4-b13e-df8050364b85",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "45a31ba6-a483-56ae-b293-059ab540f494",
+                  "termId": "1b2c78b3-daaf-5e25-8651-5670e50e2d6e",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 10,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "id": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+              "yearId": "3c952d8e-a31d-50ef-9e5a-729472370aae",
+              "name": "الفصل الصيفي",
+              "position": 2,
+              "note": null,
+              "offerings": [
+                {
+                  "id": "b871219c-8e8a-56f8-a1c4-793c8d1fca99",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "be11e1eb-4c21-5f85-9948-c1983f4633c2",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "90f9453e-f8dd-570f-b12b-300a62cd2d89",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "7bf21405-ce92-5380-a2b3-f771f572533a",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "04f85526-1284-5d2e-af8a-657c9ea61806",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "fda08974-e3dc-50ca-97b3-f2fde2bd0fcd",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "a66f9e15-e700-5029-9e03-1a9948445b3a",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "6d14d40d-1304-57ce-b4e0-ac594429c88e",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "906dfd5b-bd43-5d96-908d-dd5b437c12b3",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "109b2ec3-904c-5844-aa41-b484fe210245",
+                  "termId": "d7ee661a-c8dd-5569-b91e-4df1eda69562",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 8,
+                  "note": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d0cf2a3c-9039-5bb0-a9bd-05106704feaf",
+          "stageId": "42b43f39-b91d-561e-9630-d9e4ab3b013f",
+          "name": "السنة الرابعة",
+          "position": 3,
+          "note": null,
+          "terms": [
+            {
+              "id": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+              "yearId": "d0cf2a3c-9039-5bb0-a9bd-05106704feaf",
+              "name": "الفصل الأول",
+              "position": 0,
+              "note": null,
+              "offerings": [
+                {
+                  "id": "52e441f8-d52b-5df3-9ba2-827e54fc98b0",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "11fdb9bf-9249-5872-8edf-e586134065b0",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "37d8ec3c-c74a-55fd-b3bf-43eb9b76db66",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "af350975-f053-58f3-b935-6d4926c49352",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "e4f6977e-ef71-50e0-9c34-fcf0e9c3f15e",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "cf9a410b-0d4c-52bc-a390-e422fa15ac99",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "8041a3e4-3d1f-59ec-b937-c0055d5e98ef",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "25f51f8a-4dda-5ea4-b1e0-60a55a58fd9f",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "b61430d6-b80f-5f4f-8ecd-fe4174e26501",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "4ea7d1be-242e-5d91-8efd-0147307e21c5",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "9de73013-72ff-5b07-8cc0-c0ce9f279c23",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "c5fcab9e-5f40-5bdf-b580-5ab2f24941d8",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "73eb51bc-d780-53e1-ba11-496cfe3cc660",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "71e00e1e-dbcd-5b8c-ac06-32fb872e6a89",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "67a8895c-398e-5821-8a22-6ddfea932d7b",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 10,
+                  "note": null
+                },
+                {
+                  "id": "b5d37cb5-e4e7-5a13-8cdc-831a93e7fb75",
+                  "termId": "4e346dcd-0752-56c8-8e5e-ea435e27d6c2",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 11,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "id": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+              "yearId": "d0cf2a3c-9039-5bb0-a9bd-05106704feaf",
+              "name": "الفصل الثاني",
+              "position": 1,
+              "note": null,
+              "offerings": [
+                {
+                  "id": "aaf3132c-9614-5310-8872-e3b192e2baef",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "ff0b55c4-bf9e-5f50-975a-cde6c4792a87",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "3e5197ee-d722-55c4-80f6-3e8440885607",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "b7071f86-ced1-5a41-8c0c-45f01c14b315",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "e4aacf2c-45f8-514e-9d61-8f4b359bb0cd",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "17984c62-bd82-58aa-af96-ebdc381aeee3",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "fd7f59a4-7a1e-5c7d-9a83-89ec0f3ecefd",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "1999bc18-1a07-5b45-8427-262442c3c840",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "5cfbfd81-9577-5722-9b25-f66e9b5588e0",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "7519617b-3be4-5724-b51a-486678048c6f",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 7,
+                  "note": null
+                },
+                {
+                  "id": "7c753c2e-ada7-5d46-be7c-9317df6fbe9d",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 8,
+                  "note": null
+                },
+                {
+                  "id": "ea4918a1-627e-573e-a62c-dced589a2e2a",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "9620a109-92a0-50e7-af3d-44a08d63831f",
+                  "position": 9,
+                  "note": null
+                },
+                {
+                  "id": "de3c5359-b27b-5f99-a3c8-de66845086bf",
+                  "termId": "af7976b6-4aac-54a7-97d4-b9feb5f0ff27",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 10,
+                  "note": null
+                }
+              ]
+            },
+            {
+              "id": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+              "yearId": "d0cf2a3c-9039-5bb0-a9bd-05106704feaf",
+              "name": "الفصل الصيفي",
+              "position": 2,
+              "note": null,
+              "offerings": [
+                {
+                  "id": "0a461084-6ef2-5e59-ae01-296ddffa84de",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "5e35d934-3b84-5306-9651-9c72968c5473",
+                  "position": 0,
+                  "note": null
+                },
+                {
+                  "id": "372d667b-e382-528a-93b3-ad6cd8c5ec6e",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "66363149-ba24-5055-8c65-311c80e1ef49",
+                  "position": 1,
+                  "note": null
+                },
+                {
+                  "id": "638bf66f-ede0-5cde-8ed5-cbef4de9167d",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+                  "position": 2,
+                  "note": null
+                },
+                {
+                  "id": "cf4bf2e3-462e-5686-aee4-b7ac176f609f",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+                  "position": 3,
+                  "note": null
+                },
+                {
+                  "id": "2f01fb74-91ca-5493-adbe-912f34cf0d6a",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+                  "position": 4,
+                  "note": null
+                },
+                {
+                  "id": "2e0a7af4-3947-5c33-8db8-61a332891741",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+                  "position": 5,
+                  "note": null
+                },
+                {
+                  "id": "1caa4502-7d36-562a-a118-0a4c1b7ef09e",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+                  "position": 6,
+                  "note": null
+                },
+                {
+                  "id": "ef653d99-993b-5525-aa6e-8dd8e3d64d72",
+                  "termId": "6f99244c-72ee-50b4-ab3f-93a5bbb94a77",
+                  "subjectId": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+                  "position": 7,
                   "note": null
                 }
               ]
@@ -130,7 +1084,7 @@
       ]
     },
     {
-      "id": "da2cf2b2-d198-49bd-af7d-187761896672",
+      "id": "685255d8-ebeb-549e-8d72-b5e7a93006e7",
       "name": "المرحلة التخصصية",
       "position": 2,
       "note": null,
@@ -139,80 +1093,376 @@
   ],
   "departments": [
     {
-      "id": "65f708ce-0788-40ec-9cac-5d97df806a8f",
-      "name": "قسم أ",
+      "id": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+      "name": "القرآن وعلومه",
       "position": 0,
       "note": null,
       "subjects": [
         {
-          "id": "4c408bb8-a57b-4921-b586-6ee7577a13bd",
-          "departmentId": "65f708ce-0788-40ec-9cac-5d97df806a8f",
-          "name": "مادة أ0",
+          "id": "cdce7e5b-89ac-5979-aaf8-99a8b87bd905",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "قراءة القرآن كاملًا مجوّدًا",
           "position": 0,
           "note": null,
-          "books": [
-            {
-              "id": "efdaa342-774f-4727-b866-bc86bc469966",
-              "subjectId": "",
-              "name": "كتاب",
-              "position": 0,
-              "note": null
-            }
-          ]
+          "books": []
         },
         {
-          "id": "07471b44-bde5-46d5-bd05-2aff400a5ebe",
-          "departmentId": "65f708ce-0788-40ec-9cac-5d97df806a8f",
-          "name": "مادة أ1",
+          "id": "5e35d934-3b84-5306-9651-9c72968c5473",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "فهم القرآن كاملًا وأسباب نزوله والناسخ والمنسوخ منه",
           "position": 1,
           "note": null,
           "books": []
         },
         {
-          "id": "865057d8-cd13-44f7-8c46-631bee03e4a1",
-          "departmentId": "65f708ce-0788-40ec-9cac-5d97df806a8f",
-          "name": "مادة أ2",
+          "id": "66363149-ba24-5055-8c65-311c80e1ef49",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "حفظ القرآن كاملًا",
           "position": 2,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "b7071f86-ced1-5a41-8c0c-45f01c14b315",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "إعادة تسميع القرآن الكريم في فترة لا تزيد على شهرين",
+          "position": 3,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "385de10d-a0d4-57a7-b25c-3ec027e20792",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "مدخل إلى دراسة علوم القرآن وأصول التفسير والقراءات والتجويد",
+          "position": 4,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "b798a308-81f4-5e02-b9b2-faceccb922e1",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "القراءات وتوجيهها",
+          "position": 5,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "1015955e-0133-5e9b-be38-b83ca0986ecf",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "التجويد",
+          "position": 6,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "83b184b4-7d70-5bd1-b53e-75331af782fd",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "علوم القرآن",
+          "position": 7,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "76772b2a-dd76-565f-b45e-3d7911c36b54",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "أصول التفسير",
+          "position": 8,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "af350975-f053-58f3-b935-6d4926c49352",
+          "departmentId": "8e44e4cc-74db-5f43-8b22-297d3d444a56",
+          "name": "شبه وردود وقضايا معاصرة",
+          "position": 9,
           "note": null,
           "books": []
         }
       ]
     },
     {
-      "id": "7529931e-35e4-44b3-bf0b-f4254d124157",
-      "name": "قسم ب",
+      "id": "af514239-a705-591f-8496-e96e46e2b857",
+      "name": "السنة وعلومها",
       "position": 1,
       "note": null,
       "subjects": [
         {
-          "id": "8f2e31b2-3063-49cf-89ee-7e543f1ae9cc",
-          "departmentId": "7529931e-35e4-44b3-bf0b-f4254d124157",
-          "name": "مادة ب0",
+          "id": "9b0a89ce-cae7-5662-b116-15ae5ce4fe46",
+          "departmentId": "af514239-a705-591f-8496-e96e46e2b857",
+          "name": "مدخل إلى دراسة السنة",
           "position": 0,
           "note": null,
-          "books": [
-            {
-              "id": "a4b56226-de7a-4a8b-9da2-e300ad430be0",
-              "subjectId": "",
-              "name": "كتاب",
-              "position": 0,
-              "note": null
-            }
-          ]
+          "books": []
         },
         {
-          "id": "d88ee00b-283f-4430-8da6-a33b79886eae",
-          "departmentId": "7529931e-35e4-44b3-bf0b-f4254d124157",
-          "name": "مادة ب1",
+          "id": "e8626f6a-2e7a-530a-be1b-10f297a271dc",
+          "departmentId": "af514239-a705-591f-8496-e96e46e2b857",
+          "name": "قراءة وفهم السنة كاملة",
           "position": 1,
           "note": null,
           "books": []
         },
         {
-          "id": "0d75951f-66a0-4361-829c-847b720acb77",
-          "departmentId": "7529931e-35e4-44b3-bf0b-f4254d124157",
-          "name": "مادة ب2",
+          "id": "2342ca66-b421-5589-90ae-ed58de3be3d0",
+          "departmentId": "af514239-a705-591f-8496-e96e46e2b857",
+          "name": "قراءة السيرة النبوية",
           "position": 2,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "0e0efd2b-faac-5dd0-ae5d-aa63174f7a5c",
+          "departmentId": "af514239-a705-591f-8496-e96e46e2b857",
+          "name": "حفظ جزء من السنة",
+          "position": 3,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "ab2e39cc-5a21-5a40-af35-eb48a8c6da55",
+          "departmentId": "af514239-a705-591f-8496-e96e46e2b857",
+          "name": "مصطلح الحديث",
+          "position": 4,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "25f51f8a-4dda-5ea4-b1e0-60a55a58fd9f",
+          "departmentId": "af514239-a705-591f-8496-e96e46e2b857",
+          "name": "شبه وردود وقضايا معاصرة",
+          "position": 5,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "7a48a7fb-7bc9-5533-8cb7-ceb8bc86c1cd",
+      "name": "الإيمان والفرق والمذاهب والأديان",
+      "position": 2,
+      "note": null,
+      "subjects": [
+        {
+          "id": "08ce671c-f436-51b5-b1a7-6ecb75749553",
+          "departmentId": "7a48a7fb-7bc9-5533-8cb7-ceb8bc86c1cd",
+          "name": "مدخل إلى دراسة الإيمان والفرق والمذاهب والأديان",
+          "position": 0,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "145c6762-b128-53ec-bd97-d5fc67c04ef3",
+          "departmentId": "7a48a7fb-7bc9-5533-8cb7-ceb8bc86c1cd",
+          "name": "الإيمان",
+          "position": 1,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "06b7175d-4788-5086-85d5-a673a8571ab7",
+          "departmentId": "7a48a7fb-7bc9-5533-8cb7-ceb8bc86c1cd",
+          "name": "الفرق والمذاهب",
+          "position": 2,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "fda08974-e3dc-50ca-97b3-f2fde2bd0fcd",
+          "departmentId": "7a48a7fb-7bc9-5533-8cb7-ceb8bc86c1cd",
+          "name": "الأديان السماوية والوضعية",
+          "position": 3,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "4ea7d1be-242e-5d91-8efd-0147307e21c5",
+          "departmentId": "7a48a7fb-7bc9-5533-8cb7-ceb8bc86c1cd",
+          "name": "شبه وردود",
+          "position": 4,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+      "name": "الفقه وعلومه",
+      "position": 3,
+      "note": null,
+      "subjects": [
+        {
+          "id": "e6108523-749a-59f4-be5a-33f13df5e2e1",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "مدخل إلى دراسة الفقه وعلومه",
+          "position": 0,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "51128404-e8bb-5f84-823f-d26e7f0d30fe",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "الفقه",
+          "position": 1,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "a4326706-e8f9-5eff-a86a-502c90a114b9",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "أصول الفقه",
+          "position": 2,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "59dabcc6-b0ba-53a8-ab33-dac9b691d7e4",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "المواريث",
+          "position": 3,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "ddac7676-cc7b-5858-8151-91aa26e07ae8",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "القواعد الفقهية",
+          "position": 4,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "d4ad3449-681f-56b3-af5b-afe538a443a7",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "المقاصد",
+          "position": 5,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "73eb51bc-d780-53e1-ba11-496cfe3cc660",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "السياسة الشرعية",
+          "position": 6,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "5cfbfd81-9577-5722-9b25-f66e9b5588e0",
+          "departmentId": "445fd36b-82f9-5a35-bdc4-575aa665bfcd",
+          "name": "النوازل المعاصرة",
+          "position": 7,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "f74b5dd7-3869-5763-a5f9-d0b8fa28eae0",
+      "name": "اللغة العربية",
+      "position": 4,
+      "note": null,
+      "subjects": [
+        {
+          "id": "5880c4a1-675c-51e2-990a-7d5c8988ee02",
+          "departmentId": "f74b5dd7-3869-5763-a5f9-d0b8fa28eae0",
+          "name": "مدخل إلى دراسة العربية وعلومها",
+          "position": 0,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "41dc19d0-f19e-5049-bafe-4dfd0a11704f",
+          "departmentId": "f74b5dd7-3869-5763-a5f9-d0b8fa28eae0",
+          "name": "الإملاء",
+          "position": 1,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "36f8b622-901a-5d59-994f-58dbd893f55e",
+          "departmentId": "f74b5dd7-3869-5763-a5f9-d0b8fa28eae0",
+          "name": "النحو والصرف",
+          "position": 2,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "89c72807-61a2-55c6-8f36-449cfc6222a0",
+          "departmentId": "f74b5dd7-3869-5763-a5f9-d0b8fa28eae0",
+          "name": "البلاغة",
+          "position": 3,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "e768ebc4-5a17-5577-9be5-961544bfa08f",
+      "name": "الفكر والثقافة",
+      "position": 5,
+      "note": null,
+      "subjects": [
+        {
+          "id": "d47c5f3a-8ada-5c1b-8976-1832a8e12710",
+          "departmentId": "e768ebc4-5a17-5577-9be5-961544bfa08f",
+          "name": "الفكر والثقافة",
+          "position": 0,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "7fe530f5-95eb-5f4c-b38d-b080b52132ee",
+      "name": "التاريخ وقصص الأنبياء",
+      "position": 6,
+      "note": null,
+      "subjects": [
+        {
+          "id": "53c05582-7094-5b05-af11-2d7886c5659f",
+          "departmentId": "7fe530f5-95eb-5f4c-b38d-b080b52132ee",
+          "name": "التاريخ وقصص الأنبياء",
+          "position": 0,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "63d285b7-29df-59c6-9789-25aab4b84a9d",
+      "name": "المهارات الحياتية وفقه الدعوة",
+      "position": 7,
+      "note": null,
+      "subjects": [
+        {
+          "id": "526f7f6a-a744-59f3-82b6-054a4854f2d6",
+          "departmentId": "63d285b7-29df-59c6-9789-25aab4b84a9d",
+          "name": "المهارات الحياتية وفقه الدعوة",
+          "position": 0,
+          "note": null,
+          "books": []
+        },
+        {
+          "id": "9620a109-92a0-50e7-af3d-44a08d63831f",
+          "departmentId": "63d285b7-29df-59c6-9789-25aab4b84a9d",
+          "name": "برنامج توجيه الطلاب لاختيار التخصصات الجامعية",
+          "position": 1,
+          "note": null,
+          "books": []
+        }
+      ]
+    },
+    {
+      "id": "a3987ef8-acb0-58a7-8ab5-4191dd3c94b0",
+      "name": "التزكية نظرية وعملية",
+      "position": 8,
+      "note": null,
+      "subjects": [
+        {
+          "id": "ca19f3c4-b911-5bf5-94fa-d28f2e003de1",
+          "departmentId": "a3987ef8-acb0-58a7-8ab5-4191dd3c94b0",
+          "name": "التزكية نظرية وعملية",
+          "position": 0,
           "note": null,
           "books": []
         }

@@ -32,10 +32,15 @@ export function StudentMenu({
   open,
   onClose,
   onChoose,
+  onSignOut,
+  subtitle,
 }: {
   open: boolean;
   onClose: () => void;
   onChoose: (module: ModuleKey) => void;
+  onSignOut: () => void;
+  /** Under the name: «طالب — المرحلة التكوينية» when the current stage is known. */
+  subtitle: string;
 }) {
   const { session } = usePortal();
   const insets = useSafeAreaInsets();
@@ -62,7 +67,7 @@ export function StudentMenu({
               {name}
             </AppText>
             <AppText variant="caption" tone="muted">
-              {interfaceName(session.role)}
+              {subtitle}
             </AppText>
           </View>
         </View>
@@ -85,6 +90,18 @@ export function StudentMenu({
             <AppText style={styles.flex}>{studentTexts.modules[item.key].title}</AppText>
           </Pressable>
         ))}
+        <Pressable
+          role="menuitem"
+          testID="menu-sign-out"
+          onPress={() => {
+            onClose();
+            onSignOut();
+          }}
+          style={({ pressed }) => [styles.item, styles.separated, pressed && styles.pressed]}
+        >
+          <Icon name="logout" color={colors.danger} />
+          <AppText style={[styles.flex, styles.danger]}>{studentTexts.menu.signOut}</AppText>
+        </Pressable>
       </View>
     </Modal>
   );
@@ -147,6 +164,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.md,
     paddingHorizontal: space.lg,
   },
+  danger: { color: colors.danger },
   separated: { borderTopWidth: borderWidth.thin, borderTopColor: colors.border },
   menuButton: { padding: space.xs, borderRadius: radius.md },
 });

@@ -1,77 +1,78 @@
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 
-import patternTile from "../../assets/sign-in/geometric-tile.png";
-import { AppText, defaultStateTitles } from "../components";
+import { AppText } from "../components";
 import { PlanStateView } from "../plan/PlanStateView";
 import { stageCounts, usePlan, type Plan, type PlanStage } from "../plan/plan";
 import { PortalPage } from "../portal/PortalPage";
-import { usePortal } from "../portal/PortalLayout";
 import { portalTexts } from "../portal/portal-texts";
 import {
   borderWidth,
   colors,
-  focusRing,
   fontFamily,
   fontSize,
-  lineHeight,
   opacity,
   radius,
   shadow,
-  size,
   space,
 } from "../theme/tokens";
 import { useDeviceClass } from "../theme/layout";
-import { Icon } from "./icons";
 import { EmptyRow } from "./EmptyRow";
+import { Icon } from "./icons";
+import { stageStatus, studentProgress, type StageStatus } from "./progress";
+import { Bar } from "./Ring";
 import { StageSheet } from "./StageSheet";
 import { studentTexts } from "./student-texts";
 
 /**
- * The student's home page (P03-01), after the supervisor's design file for the student portal:
- * the scientific journey through the stages, a card per stage, and the current tasks. The other
- * modules open from the menu beside the institute's name (StudentMenu). Stages come from the plan
- * entered in the system; no progress, percentage or task is invented (article 33).
+ * The student's single page (supervisor's notes, 12-12-2026): a card per stage, its details in
+ * the bottom sheet, and the current tasks. The other modules open from the menu beside the
+ * institute's name. Stages come from the plan entered in the system; progress is shown only when
+ * there is some, and no task is invented (article 33).
  */
 export function StudentHome() {
-  const { session } = usePortal();
   const { state, reload } = usePlan();
   const [openStage, setOpenStage] = useState<PlanStage | null>(null);
   const wide = useDeviceClass() !== "phone";
-  const welcome = portalTexts.home.welcome;
-
   return (
-    <PortalPage title={session.name === undefined ? welcome : `${welcome}، ${session.name}`}>
+    <PortalPage title={portalTexts.home.welcome} titleHidden>
       <PlanStateView state={state} reload={reload}>
-        {(plan) => (
-          <>
-            <Journey plan={plan} />
-            {plan.stages.length === 0 ? null : (
-              <View style={[styles.stages, wide && styles.stagesWide]}>
-                {plan.stages.map((stage, index) => (
-                  <StageCard
-                    key={stage.id}
-                    wide={wide}
-                    stage={stage}
-                    number={index + 1}
-                    onOpen={() => {
-                      setOpenStage(stage);
-                    }}
-                  />
-                ))}
-              </View>
-            )}
-            <StageSheet
-              plan={plan}
-              stage={openStage}
-              onClose={() => {
-                setOpenStage(null);
-              }}
-            />
-          </>
-        )}
+        {(plan) => {
+          const progress = studentProgress(plan);
+          return (
+            <>
+              {plan.stages.length === 0 ? (
+                <EmptyRow />
+              ) : (
+                <View style={[styles.stages, wide && styles.stagesWide]}>
+                  {plan.stages.map((stage, index) => (
+                    <StageCard
+                      key={stage.id}
+                      plan={plan}
+                      wide={wide}
+                      stage={stage}
+                      number={index + 1}
+                      status={stageStatus(stage, index, plan, progress)}
+                      percent={progress?.stages[stage.id] ?? null}
+                      onOpen={() => {
+                        setOpenStage(stage);
+                      }}
+                    />
+                  ))}
+                </View>
+              )}
+              <StageSheet
+                plan={plan}
+                progress={progress}
+                stage={openStage}
+                onClose={() => {
+                  setOpenStage(null);
+                }}
+              />
+            </>
+          );
+        }}
       </PlanStateView>
-
       <View style={styles.card} testID="student-tasks">
         <AppText variant="heading">{studentTexts.tasks.title}</AppText>
         <EmptyRow />
@@ -80,80 +81,60 @@ export function StudentHome() {
   );
 }
 
-/** The olive card at the top: the stages of the plan in order, on the geometric pattern. */
-function Journey({ plan }: { plan: Plan }) {
-  return (
-    <View style={styles.journey} testID="student-journey">
-      <Image
-        source={patternTile}
-        resizeMode="repeat"
-        style={styles.pattern}
-        aria-hidden
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      />
-      <AppText variant="heading" style={styles.onPrimary}>
-        {studentTexts.journey.title}
-      </AppText>
-      {plan.stages.length === 0 ? (
-        <AppText style={styles.onPrimaryMuted}>{defaultStateTitles.empty}</AppText>
-      ) : (
-        <View style={styles.steps} role="list">
-          {plan.stages.length < 2 ? null : (
-            // One line from the centre of the first step to the centre of the last.
-            <View
-              style={[
-                styles.stepLine,
-                {
-                  left: `${String(50 / plan.stages.length)}%`,
-                  right: `${String(50 / plan.stages.length)}%`,
-                },
-              ]}
-              aria-hidden
-            />
-          )}
-          {plan.stages.map((stage, index) => (
-            <View key={stage.id} style={styles.step} role="listitem">
-              <View style={styles.stepDot}>
-                <AppText style={styles.stepNumber}>{String(index + 1)}</AppText>
-              </View>
-              <AppText
-                variant="caption"
-                style={[styles.onPrimary, styles.center]}
-                numberOfLines={2}
-              >
-                {stage.name}
-              </AppText>
-            </View>
-          ))}
-        </View>
-      )}
-    </View>
-  );
-}
+const statusColor: Record<StageStatus, string> = {
+  done: colors.primary,
+  current: colors.accent,
+  upcoming: colors.borderStrong,
+  unknown: colors.borderStrong,
+};
 
 function StageCard({
+  plan,
   stage,
   number,
   wide,
+  status,
+  percent,
   onOpen,
 }: {
+  plan: Plan;
   stage: PlanStage;
   number: number;
   wide: boolean;
+  status: StageStatus;
+  percent: number | null;
   onOpen: () => void;
 }) {
-  const counts = stageCounts(stage);
+  const counts = stageCounts(stage, plan);
   const facts = [
     counts.years > 0 ? studentTexts.stage.years(counts.years) : null,
     counts.terms > 0 ? studentTexts.stage.terms(counts.terms) : null,
-    counts.subjects > 0 ? studentTexts.stage.subjects(counts.subjects) : null,
+    counts.departments > 0 ? studentTexts.stage.departments(counts.departments) : null,
   ].filter((fact): fact is string => fact !== null);
+  const done = status === "done";
   return (
-    <View style={[styles.stageCard, wide && styles.stageCardWide]} testID={`stage-${stage.id}`}>
+    <View
+      style={[
+        styles.stageCard,
+        status === "current" && styles.stageCardCurrent,
+        wide && styles.stageCardWide,
+      ]}
+      testID={`stage-${stage.id}`}
+    >
       <View style={styles.stageHead}>
-        <View style={styles.badge}>
-          <AppText style={styles.badgeText}>{String(number)}</AppText>
+        <View
+          style={[
+            styles.badge,
+            done && styles.badgeDone,
+            status === "current" && styles.badgeCurrent,
+          ]}
+          testID={`stage-badge-${status}`}
+        >
+          {done ? (
+            <Icon name="check" color={colors.onPrimary} />
+          ) : (
+            <AppText style={styles.badgeText}>{String(number)}</AppText>
+          )}
         </View>
         <View style={styles.flex}>
           <AppText variant="heading">{stage.name}</AppText>
@@ -164,7 +145,22 @@ function StageCard({
             </AppText>
           )}
         </View>
+        {status === "unknown" ? null : (
+          <View style={[styles.pill, { borderColor: statusColor[status] }]}>
+            <AppText variant="caption" style={{ color: statusColor[status] }}>
+              {studentTexts.stage.status[status]}
+            </AppText>
+          </View>
+        )}
       </View>
+      {status === "unknown" ? null : (
+        <View style={styles.progress}>
+          <Bar percent={percent} color={statusColor[status]} />
+          <AppText variant="caption" style={styles.percent}>
+            {percent === null || percent === 0 ? "—" : `${String(percent)}%`}
+          </AppText>
+        </View>
+      )}
       <Pressable
         role="button"
         accessibilityLabel={`${studentTexts.stage.details}: ${stage.name}`}
@@ -180,89 +176,55 @@ function StageCard({
 
 const styles = StyleSheet.create({
   flex: { flex: 1, gap: space.xs },
-  center: { textAlign: "center" },
   pressed: { opacity: opacity.pressed },
-  onPrimary: { color: colors.onPrimary },
-  onPrimaryMuted: { color: colors.onPrimary, opacity: opacity.pressed },
-  journey: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.xl,
-    padding: space.lg,
-    gap: space.md,
-    overflow: "hidden",
-    boxShadow: shadow.md,
-  },
-  pattern: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    width: "100%",
-    height: "100%",
-    tintColor: colors.ornament,
-    opacity: opacity.ornament,
-  },
-  steps: { flexDirection: "row", alignItems: "flex-start" },
-  step: { flex: 1, alignItems: "center", gap: space.sm },
-  stepLine: {
-    position: "absolute",
-    top: space.md,
-    height: focusRing.width,
-    backgroundColor: colors.ornament,
-  },
-  stepDot: {
-    width: space.xl,
-    height: space.xl,
-    borderRadius: radius.full,
-    backgroundColor: colors.background,
-    borderWidth: focusRing.width,
-    borderColor: colors.accent,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  stepNumber: { fontFamily: fontFamily.bold, color: colors.text },
   stages: { gap: space.md },
   stagesWide: { flexDirection: "row", flexWrap: "wrap" },
   stageCardWide: { flexGrow: 1, flexBasis: 260 },
   stageCard: {
-    backgroundColor: colors.surface,
+    gap: space.md,
+    padding: space.lg,
     borderRadius: radius.xl,
     borderWidth: borderWidth.thin,
     borderColor: colors.border,
-    padding: space.md,
-    gap: space.md,
+    backgroundColor: colors.surface,
     boxShadow: shadow.sm,
   },
+  stageCardCurrent: { borderColor: colors.accent },
   stageHead: { flexDirection: "row", gap: space.md, alignItems: "flex-start" },
   badge: {
-    width: size.headerLogo,
-    height: size.headerLogo,
+    width: space.xxl,
+    height: space.xxl,
     borderRadius: radius.lg,
-    backgroundColor: colors.primarySurface,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: colors.background,
   },
-  badgeText: {
-    fontFamily: fontFamily.bold,
-    fontSize: fontSize.lg,
-    lineHeight: lineHeight.lg,
-    color: colors.primary,
+  badgeDone: { backgroundColor: colors.primary },
+  badgeCurrent: { backgroundColor: colors.warningSurface },
+  badgeText: { fontFamily: fontFamily.bold, fontSize: fontSize.lg, color: colors.text },
+  pill: {
+    borderWidth: borderWidth.thin,
+    borderRadius: radius.full,
+    paddingHorizontal: space.sm,
+    paddingVertical: 2,
   },
+  progress: { gap: space.xs },
+  percent: { fontFamily: fontFamily.bold },
   details: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: colors.background,
-    borderRadius: radius.lg,
-    paddingVertical: space.sm + space.xs,
+    paddingVertical: space.sm,
     paddingHorizontal: space.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.background,
   },
   card: {
-    backgroundColor: colors.surface,
+    gap: space.md,
+    padding: space.lg,
     borderRadius: radius.xl,
     borderWidth: borderWidth.thin,
     borderColor: colors.border,
-    padding: space.md,
-    gap: space.md,
-    boxShadow: shadow.sm,
+    backgroundColor: colors.surface,
   },
 });
