@@ -15,7 +15,7 @@ import { PortalNav } from "./PortalNav";
 import { PortalPage } from "./PortalPage";
 import { ModuleSheet } from "../student/ModuleSheet";
 import { studentSubtitle } from "../student/progress";
-import { MenuButton, StudentMenu } from "../student/StudentMenu";
+import { MenuButton, NotificationsButton, StudentMenu } from "../student/StudentMenu";
 import type { ModuleKey } from "../student/student-texts";
 import { portalTexts } from "./portal-texts";
 
@@ -120,6 +120,15 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
               <MenuButton
                 onPress={() => {
                   setMenuOpen(true);
+                }}
+              />
+            ) : undefined
+          }
+          actions={
+            student ? (
+              <NotificationsButton
+                onPress={() => {
+                  setModule("announcements");
                 }}
               />
             ) : undefined

@@ -36,8 +36,9 @@ export const studentTexts = {
     title: "مهامي الآن",
   },
   /**
-   * The menu beside the institute's name, in the supervisor's order (12-12-2026): the profile,
-   * attendance, exams and announcements, then sign-out in red. The Quran and Sunnah belong to the formative
+   * The modules, opened in the bottom sheet. The ☰ menu holds four entries in the supervisor's
+   * order (12-12-2026): the profile, attendance and exams, then sign-out in red. Announcements open
+   * from the bell at the left of the header instead (12-12-2026). The Quran and Sunnah belong to the formative
    * stage, and tasks and the timetable to «مهامي الآن» and the stages, so they are not here.
    */
   modules: {
@@ -52,6 +53,8 @@ export const studentTexts = {
     signOut: "تسجيل الخروج",
     /** «طالب — المرحلة التكوينية» under the student's name. */
     student: "طالب",
+    /** Accessible name of the bell button; not written on screen. */
+    notifications: "الإعلانات والتنبيهات",
   },
   profile: {
     academic: "بيانات الحساب",

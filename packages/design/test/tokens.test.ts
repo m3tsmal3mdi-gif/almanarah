@@ -16,6 +16,7 @@ import {
   shadow,
   size,
   space,
+  veil,
 } from "../src/index.ts";
 import type { DesignTokens } from "../src/index.ts";
 import { contrastRatio, deltaE, hexToHsl, hexToLab, hslToHex, mix } from "./color.ts";
@@ -55,7 +56,9 @@ const contract = {
   // Added by T01-07: the interim values formerly in apps/client/src/theme/interim.ts.
   borderWidth: ["thin"],
   focusRing: ["width", "offset"],
-  opacity: ["pressed", "disabled", "backdrop", "ornament"],
+  // P03-06 replaced opacity.backdrop with the veil group: blurred, not darkened.
+  opacity: ["pressed", "disabled", "ornament"],
+  veil: ["color", "blur"],
   // Added by T01-10: the approved sign-in design (D-024).
   // T01-12 added headerLogo and sideNav to size: the portal shell.
   size: ["icon", "headerLogo", "logo", "sideNav", "brandPanel", "form"],
@@ -75,6 +78,7 @@ const all: DesignTokens = {
   borderWidth,
   focusRing,
   opacity,
+  veil,
   size,
   motion,
 };
@@ -144,8 +148,8 @@ describe("token contract", () => {
     assert.deepEqual({ ...borderWidth }, { thin: 1 });
     assert.deepEqual({ ...focusRing }, { width: 2, offset: 2 });
     assert.deepEqual(
-      { pressed: opacity.pressed, disabled: opacity.disabled, backdrop: opacity.backdrop },
-      { pressed: 0.85, disabled: 0.5, backdrop: 0.4 },
+      { pressed: opacity.pressed, disabled: opacity.disabled },
+      { pressed: 0.85, disabled: 0.5 },
     );
   });
 
