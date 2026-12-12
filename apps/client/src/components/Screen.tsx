@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { ActivityIndicator, Platform, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
+import { a11y } from "../theme/a11y";
 import { useDeviceClass, type DeviceClass } from "../theme/layout";
 import { breakpoints, colors, radius, space } from "../theme/tokens";
 import { AppText, type AppTextTone } from "./AppText";
@@ -96,7 +97,7 @@ export function Screen({
         contentContainerStyle={[styles.scroll, scrollByDevice[deviceClass]]}
       >
         <View style={[styles.page, pageByDevice[deviceClass]]}>
-          <AppText variant="title" style={titleHidden === true ? styles.hiddenTitle : undefined}>
+          <AppText variant="title" style={titleHidden === true ? a11y.visuallyHidden : undefined}>
             {title}
           </AppText>
           {status === "ready" ? (
@@ -177,14 +178,6 @@ export function StatePanel({ status, title, message, action }: StatePanelProps) 
 }
 
 const styles = StyleSheet.create({
-  // Visually hidden, still announced (the usual clip technique).
-  hiddenTitle: {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    overflow: "hidden",
-    opacity: 0,
-  },
   safeArea: { flex: 1, backgroundColor: colors.background },
   // The scroll view paints the background itself too, so it never depends on what lies behind it.
   scrollView: { flex: 1, backgroundColor: colors.background },

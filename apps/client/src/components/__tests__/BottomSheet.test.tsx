@@ -39,11 +39,25 @@ describe("BottomSheet", () => {
     expect(screen.getByRole("heading", { name: "نافذة" })).toBeOnTheScreen();
   });
 
-  it("closes with the close button", async () => {
+  it("has no close button: it closes from outside, by its grip, or the system", async () => {
     await render(<Harness />);
     await fireEvent.press(screen.getByRole("button", { name: "فتح" }));
-    await fireEvent.press(screen.getByRole("button", { name: "إغلاق" }));
+    expect(screen.getByTestId("bottom-sheet-grip")).toBeOnTheScreen();
+    await fireEvent.press(
+      screen.getByTestId("bottom-sheet-backdrop", { includeHiddenElements: true }),
+    );
     // The sheet slides away before it leaves the screen.
+    await waitFor(() => {
+      expect(screen.queryByText("محتوى النافذة")).not.toBeOnTheScreen();
+    });
+  });
+
+  it("keeps a close button for screen readers and keyboards only (article 23)", async () => {
+    await render(<Harness />);
+    await fireEvent.press(screen.getByRole("button", { name: "فتح" }));
+    const close = screen.getByRole("button", { name: "إغلاق" });
+    expect(close).toHaveStyle({ opacity: 0, width: 1, height: 1 });
+    await fireEvent.press(close);
     await waitFor(() => {
       expect(screen.queryByText("محتوى النافذة")).not.toBeOnTheScreen();
     });
