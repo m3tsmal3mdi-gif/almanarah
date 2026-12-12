@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Modal, Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useDeviceClass } from "../theme/layout";
 import { breakpoints, colors, radius, shadow, space } from "../theme/tokens";
 import { AppText } from "./AppText";
+import { Backdrop } from "./Backdrop";
 import { Button } from "./Button";
 
 export interface BottomSheetProps {
@@ -47,15 +48,7 @@ export function BottomSheet({
       aria-label={title}
     >
       <View style={[styles.root, isPhone ? styles.rootPhone : styles.rootWide]}>
-        <Pressable
-          style={styles.backdrop}
-          onPress={onClose}
-          accessibilityLabel={closeLabel}
-          aria-hidden
-          tabIndex={-1}
-          importantForAccessibility="no"
-          testID="bottom-sheet-backdrop"
-        />
+        <Backdrop onPress={onClose} label={closeLabel} testID="bottom-sheet-backdrop" />
         <View
           // Native platforms have no dialog element of their own, so the sheet is the dialog
           // there. On the web the Modal above already is, and a second one would be nested.
@@ -87,13 +80,6 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   rootPhone: { justifyContent: "flex-end" },
   rootWide: { justifyContent: "center", alignItems: "center", padding: space.xl },
-  // The page behind stays visible but blurred, not darkened (supervisor's notes, 12-12-2026).
-  // Native platforms have no backdrop blur, so they keep a light veil.
-  backdrop: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(250, 246, 236, 0.35)",
-    ...(Platform.OS === "web" ? ({ backdropFilter: "blur(6px)" } as object) : {}),
-  },
   sheet: {
     maxHeight: "90%",
     backgroundColor: colors.surface,

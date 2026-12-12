@@ -1,7 +1,7 @@
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { AppText } from "../components";
+import { AppText, Backdrop } from "../components";
 import { interfaceName } from "../portal/PortalHeader";
 import { usePortal } from "../portal/PortalLayout";
 import {
@@ -21,7 +21,6 @@ const items: readonly { key: ModuleKey; icon: IconName }[] = [
   { key: "profile", icon: "user" },
   { key: "attendance", icon: "attend" },
   { key: "exams", icon: "exams" },
-  { key: "announcements", icon: "bell" },
 ];
 
 /**
@@ -47,12 +46,7 @@ export function StudentMenu({
   const name = session.name ?? interfaceName(session.role);
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable
-        style={styles.backdrop}
-        onPress={onClose}
-        accessibilityLabel={studentTexts.menu.open}
-        testID="student-menu-backdrop"
-      />
+      <Backdrop onPress={onClose} label={studentTexts.menu.open} testID="student-menu-backdrop" />
       <View
         style={[styles.panel, { top: insets.top + space.xxl + space.lg }]}
         testID="student-menu"
@@ -107,26 +101,66 @@ export function StudentMenu({
   );
 }
 
-/** The ☰ button beside the institute's name in the student's header. */
-export function MenuButton({ onPress }: { onPress: () => void }) {
+/** One icon button of the student's header: ☰ on the right, the bell on the left. */
+function HeaderIconButton({
+  icon,
+  label,
+  testID,
+  onPress,
+  framed = false,
+}: {
+  icon: IconName;
+  label: string;
+  testID: string;
+  onPress: () => void;
+  framed?: boolean;
+}) {
   return (
     <Pressable
       role="button"
-      accessibilityLabel={studentTexts.menu.open}
-      testID="student-menu-button"
+      accessibilityLabel={label}
+      testID={testID}
       onPress={onPress}
       hitSlop={space.sm}
-      style={({ pressed }) => [styles.menuButton, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.headerButton,
+        framed && styles.headerButtonFramed,
+        pressed && styles.pressed,
+      ]}
     >
-      <Icon name="menu" color={colors.onPrimary} />
+      <Icon name={icon} color={colors.onPrimary} />
     </Pressable>
+  );
+}
+
+/** The ☰ button beside the institute's name in the student's header. */
+export function MenuButton({ onPress }: { onPress: () => void }) {
+  return (
+    <HeaderIconButton
+      icon="menu"
+      label={studentTexts.menu.open}
+      testID="student-menu-button"
+      onPress={onPress}
+    />
+  );
+}
+
+/** The bell at the left of the student's header: announcements open in the bottom sheet. */
+export function NotificationsButton({ onPress }: { onPress: () => void }) {
+  return (
+    <HeaderIconButton
+      icon="bell"
+      label={studentTexts.menu.notifications}
+      testID="student-notifications-button"
+      onPress={onPress}
+      framed
+    />
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: opacity.pressed },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: colors.text, opacity: opacity.backdrop },
   panel: {
     position: "absolute",
     right: space.md,
@@ -166,5 +200,11 @@ const styles = StyleSheet.create({
   },
   danger: { color: colors.danger },
   separated: { borderTopWidth: borderWidth.thin, borderTopColor: colors.border },
-  menuButton: { padding: space.xs, borderRadius: radius.md },
+  headerButton: { padding: space.xs, borderRadius: radius.md },
+  headerButtonFramed: {
+    padding: space.sm,
+    borderRadius: radius.full,
+    borderWidth: borderWidth.thin,
+    borderColor: colors.accent,
+  },
 });

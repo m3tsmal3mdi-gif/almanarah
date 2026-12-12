@@ -80,8 +80,11 @@ export interface DesignTokens {
   readonly opacity: {
     readonly pressed: number;
     readonly disabled: number;
-    readonly backdrop: number;
     readonly ornament: number;
+  };
+  readonly veil: {
+    readonly color: string;
+    readonly blur: number;
   };
   readonly size: {
     readonly icon: number;
@@ -260,11 +263,18 @@ export const opacity = Object.freeze({
   pressed: 0.85,
   /** العنصر المعطَّل أو المنشغل. تُعلَن الحالة أيضاً، فلا تُبيَّن بالشفافية وحدها (المادة 23). */
   disabled: 0.5,
-  /** الغطاء المعتم خلف النافذة السفلية، ولونه `colors.text`. */
-  backdrop: 0.4,
   /** الزخرفة الكوفية فوق الزيتوني: حاضرة دون أن تنافس النص (المادة 20). */
   ornament: 0.13,
 } as const satisfies DesignTokens["opacity"]);
+
+/**
+ * الغطاء خلف الستائر السفلية والقوائم: تبقى الصفحة ظاهرة مغبّشة لا معتمة (12-12-2026).
+ * اللون هو العاجي `identity.ivory` بشفافية 35% (‎0x59‎)، والتغبيش بالبكسل على الويب.
+ */
+export const veil = Object.freeze({
+  color: `${identity.ivory}59`,
+  blur: 6,
+} as const satisfies DesignTokens["veil"]);
 
 /** أحجام العناصر بالبكسل، بترتيب تصاعدي. */
 export const size = Object.freeze({

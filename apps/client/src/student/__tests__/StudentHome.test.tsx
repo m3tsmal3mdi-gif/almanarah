@@ -152,14 +152,23 @@ describe("StudentHome (P03-01)", () => {
     expect(screen.queryByText("الوصول السريع")).toBeNull();
   });
 
+  it("opens announcements from the bell at the left of the header, not from the menu", async () => {
+    answer(plan);
+    await renderHome();
+    await fireEvent.press(await screen.findByTestId("student-notifications-button"));
+    expect(screen.getByText("الإعلانات والتنبيهات")).toBeTruthy();
+    expect(screen.getAllByText("لا توجد بيانات").length).toBeGreaterThan(0);
+  });
+
   it("opens the menu beside the name: profile, then modules without data", async () => {
     answer(plan);
     await renderHome();
     await fireEvent.press(await screen.findByTestId("student-menu-button"));
     const menu = screen.getByTestId("student-menu");
-    for (const title of ["الملف الشخصي", "الحضور والغياب", "الاختبارات", "الإعلانات والتنبيهات"]) {
+    for (const title of ["الملف الشخصي", "الحضور والغياب", "الاختبارات", "تسجيل الخروج"]) {
       expect(within(menu).getByText(title)).toBeTruthy();
     }
+    expect(within(menu).queryByText("الإعلانات والتنبيهات")).toBeNull();
     expect(within(menu).queryByText("القرآن الكريم")).toBeNull();
     await fireEvent.press(screen.getByTestId("menu-profile"));
     const profile = screen.getByTestId("student-profile");

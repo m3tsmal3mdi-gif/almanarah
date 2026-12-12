@@ -36,6 +36,8 @@ export interface PortalHeaderProps {
    * and no sign-out: the student signs out from their profile (12-12-2026).
    */
   menu?: ReactNode;
+  /** The student's bell, at the far end of the identity row: the left in RTL (12-12-2026). */
+  actions?: ReactNode;
 }
 
 /** «واجهة المالك» and the like. */
@@ -55,6 +57,7 @@ export function PortalHeader({
   onSignOut,
   onSwitch,
   menu,
+  actions,
 }: PortalHeaderProps) {
   const insets = useSafeAreaInsets();
   const [switching, setSwitching] = useState(false);
@@ -79,7 +82,7 @@ export function PortalHeader({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       />
-      <View style={styles.identity}>
+      <View style={[styles.identity, actions === undefined ? null : styles.identityFull]}>
         {menu}
         <Image
           source={logo}
@@ -94,6 +97,12 @@ export function PortalHeader({
             {signInTexts.brand.nameSub}
           </AppText>
         </View>
+        {actions === undefined ? null : (
+          <>
+            <View style={styles.spacer} />
+            {actions}
+          </>
+        )}
       </View>
       {menu === undefined ? (
         <View style={[styles.user, phone && styles.userPhone]}>
@@ -183,6 +192,8 @@ const styles = StyleSheet.create({
     opacity: opacity.ornament,
   },
   identity: { flexDirection: "row", alignItems: "center", gap: space.md },
+  identityFull: { alignSelf: "stretch", flexGrow: 1 },
+  spacer: { flex: 1 },
   logo: {
     width: size.headerLogo,
     height: size.headerLogo,
