@@ -5,7 +5,7 @@ import { ApiError, NetworkError } from "../auth/api";
 import { useSession } from "../auth/session";
 import { AppText, BottomSheet, Button, StatePanel } from "../components";
 import { subjectsById, usePlan, type Plan } from "../plan/plan";
-import { PortalPage as Screen } from "../portal/PortalPage";
+import { PageOrPanel } from "../portal/PortalPage";
 import { borderWidth, colors, fontFamily, radius, shadow, space } from "../theme/tokens";
 import {
   assignTeacher,
@@ -34,7 +34,8 @@ interface OfferingRow {
  * supervisor; the portal shell refuses it to the other interfaces, and the server checks every
  * call. Subjects and terms come from the plan entered in the system (article 33).
  */
-export function TeachingScreen() {
+/** `embedded` shows it inside the owner's bottom sheet (14-12-2026). */
+export function TeachingScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { request } = useSession();
   const { state: planState, reload: reloadPlan } = usePlan();
   const [overview, setOverview] = useState<OverviewState>({ status: "loading" });
@@ -78,12 +79,15 @@ export function TeachingScreen() {
   }, [planState, overview]);
 
   if (planState.status === "loading" || overview.status === "loading") {
-    return <Screen title={t.title} status="loading" stateMessage={t.loading} />;
+    return (
+      <PageOrPanel embedded={embedded} title={t.title} status="loading" stateMessage={t.loading} />
+    );
   }
   if (planState.status !== "ready" || overview.status !== "ready") {
     const offline = planState.status === "offline" || overview.status === "offline";
     return (
-      <Screen
+      <PageOrPanel
+        embedded={embedded}
         title={t.title}
         status={offline ? "offline" : "error"}
         stateMessage={offline ? t.offline : t.loadFailed}
@@ -117,7 +121,7 @@ export function TeachingScreen() {
   };
 
   return (
-    <Screen title={t.title}>
+    <PageOrPanel embedded={embedded} title={t.title}>
       <AppText tone="muted">{t.intro}</AppText>
       {notice === null ? null : (
         <View role="status" aria-live="polite" style={styles.notice}>
@@ -179,7 +183,7 @@ export function TeachingScreen() {
           />
         )}
       </BottomSheet>
-    </Screen>
+    </PageOrPanel>
   );
 }
 

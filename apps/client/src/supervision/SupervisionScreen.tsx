@@ -5,7 +5,7 @@ import { ApiError, NetworkError } from "../auth/api";
 import { useSession } from "../auth/session";
 import { AppText, BottomSheet, Button, StatePanel } from "../components";
 import { usePlan, type Plan } from "../plan/plan";
-import { PortalPage as Screen } from "../portal/PortalPage";
+import { PageOrPanel } from "../portal/PortalPage";
 import { noValue } from "../roles/role-homes";
 import { borderWidth, colors, fontFamily, radius, shadow, space } from "../theme/tokens";
 import {
@@ -54,7 +54,8 @@ const supervisorLabel = (supervisor: Supervisor) => supervisor.name ?? superviso
  * (cohorts) or departments of the plan. The portal shell shows this page to the owner only, and
  * the server checks every call.
  */
-export function SupervisionScreen() {
+/** `embedded` shows it inside the owner's bottom sheet (14-12-2026). */
+export function SupervisionScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { request } = useSession();
   const { state: planState, reload: reloadPlan } = usePlan();
   const [overview, setOverview] = useState<OverviewState>({ status: "loading" });
@@ -83,12 +84,15 @@ export function SupervisionScreen() {
   }, []);
 
   if (planState.status === "loading" || overview.status === "loading") {
-    return <Screen title={t.title} status="loading" stateMessage={t.loading} />;
+    return (
+      <PageOrPanel embedded={embedded} title={t.title} status="loading" stateMessage={t.loading} />
+    );
   }
   if (planState.status !== "ready" || overview.status !== "ready") {
     const offline = planState.status === "offline" || overview.status === "offline";
     return (
-      <Screen
+      <PageOrPanel
+        embedded={embedded}
         title={t.title}
         status={offline ? "offline" : "error"}
         stateMessage={offline ? t.offline : t.loadFailed}
@@ -134,7 +138,7 @@ export function SupervisionScreen() {
 
   const { supervisors, scopes } = overview.overview;
   return (
-    <Screen title={t.title}>
+    <PageOrPanel embedded={embedded} title={t.title}>
       <AppText tone="muted">{t.intro}</AppText>
       {notice === null ? null : (
         <View role="status" aria-live="polite" style={styles.notice}>
@@ -228,7 +232,7 @@ export function SupervisionScreen() {
           );
         }}
       />
-    </Screen>
+    </PageOrPanel>
   );
 }
 

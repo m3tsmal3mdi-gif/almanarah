@@ -26,6 +26,8 @@ export const USERS_PAGE_SIZE = 20;
 export interface UsersQuery {
   search: string;
   page: number;
+  /** Only the holders of this role: the tabs of the owner's users section. */
+  role?: Role;
 }
 
 /** Calls the API as the signed-in user: `request` from the session. */
@@ -39,6 +41,7 @@ export function fetchUsers(query: UsersQuery, request: Requester): Promise<UserP
   });
   const search = query.search.trim();
   if (search !== "") params.set("q", search);
+  if (query.role !== undefined) params.set("role", query.role);
   return request<UserPage>(`/v1/access/users?${params.toString()}`);
 }
 

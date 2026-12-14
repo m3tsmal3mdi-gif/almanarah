@@ -38,7 +38,7 @@ import { noValue, roleHomes, type Section, type Stat } from "./role-homes";
  * a count it does not hold yet shows «—», and a section with no data yet opens a sheet that says
  * «لا توجد بيانات» (article 33). Sections that exist lead to their page.
  */
-export function RoleHome({ role }: { role: Exclude<Role, "student"> }) {
+export function RoleHome({ role }: { role: Exclude<Role, "student" | "owner"> }) {
   const { session } = usePortal();
   const { state } = usePlan();
   const myCourses = useMyCourseCount(role === "teacher");

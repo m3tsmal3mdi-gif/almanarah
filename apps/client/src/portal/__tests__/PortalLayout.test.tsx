@@ -82,13 +82,14 @@ describe("PortalLayout (T01-12)", () => {
   });
 
   it("shows the header: logo, institute, user name, interface and sign-out", async () => {
-    mockApiRequest.mockResolvedValueOnce(sessionOf("owner", ["owner"], "عبد الله"));
-    await renderPortal("owner");
+    mockApiRequest.mockResolvedValueOnce(sessionOf("supervisor", ["supervisor"], "عبد الله"));
+    mockPath = "/portal/supervisor";
+    await renderPortal("supervisor");
     const header = await screen.findByTestId("portal-header");
     expect(within(header).getByLabelText("شعار معهد المنارة")).toBeOnTheScreen();
     expect(within(header).getByText("معهد المنارة")).toBeOnTheScreen();
     expect(within(header).getByText("عبد الله")).toBeOnTheScreen();
-    expect(within(header).getByText("واجهة المالك")).toBeOnTheScreen();
+    expect(within(header).getByText("واجهة المشرف")).toBeOnTheScreen();
     expect(within(header).getByRole("button", { name: "تسجيل الخروج" })).toBeOnTheScreen();
   });
 
@@ -110,17 +111,6 @@ describe("PortalLayout (T01-12)", () => {
   });
 
   it.each<[Role, string[]]>([
-    [
-      "owner",
-      [
-        "الرئيسية",
-        "الخطة الدراسية",
-        "إسناد المقررات",
-        "نطاقات الإشراف",
-        "المستخدمون",
-        "طلبات التسجيل",
-      ],
-    ],
     ["supervisor", ["الرئيسية", "الخطة الدراسية", "إسناد المقررات"]],
     ["teacher", ["الرئيسية", "مقرراتي", "الخطة الدراسية"]],
   ])("shows the navigation of the %s interface", async (role, labels) => {
@@ -131,18 +121,32 @@ describe("PortalLayout (T01-12)", () => {
     expect(navLabels()).toEqual(labels);
   });
 
-  it("marks the open page and navigates within the interface", async () => {
+  it("gives the owner one panel with ☰ and the bell, and no navigation bar (14-12-2026)", async () => {
     mockApiRequest.mockResolvedValueOnce(sessionOf("owner"));
     await renderPortal("owner");
+    await screen.findByTestId("portal-shell");
+    expect(screen.queryByTestId(/^portal-nav-/)).toBeNull();
+    expect(screen.getByTestId("student-menu-button")).toBeOnTheScreen();
+    expect(screen.getByTestId("student-notifications-button")).toBeOnTheScreen();
+    expect(screen.queryByRole("button", { name: "تسجيل الخروج" })).toBeNull();
+  });
+
+  it("marks the open page and navigates within the interface", async () => {
+    mockApiRequest.mockResolvedValueOnce(sessionOf("supervisor"));
+    mockPath = "/portal/supervisor";
+    await renderPortal("supervisor");
     await screen.findByTestId("portal-shell");
     expect(navigation()).toHaveProp("role", "navigation");
     const nav = within(navigation());
     expect(nav.getByRole("link", { name: "الرئيسية" })).toHaveProp("aria-current", "page");
-    expect(nav.getByRole("link", { name: "المستخدمون" })).not.toHaveProp("aria-current", "page");
-    await fireEvent.press(nav.getByRole("link", { name: "المستخدمون" }));
-    expect(mockNavigate).toHaveBeenCalledWith("/portal/owner/users");
+    expect(nav.getByRole("link", { name: "إسناد المقررات" })).not.toHaveProp(
+      "aria-current",
+      "page",
+    );
+    await fireEvent.press(nav.getByRole("link", { name: "إسناد المقررات" }));
+    expect(mockNavigate).toHaveBeenCalledWith("/portal/supervisor/teaching");
     await fireEvent.press(nav.getByRole("link", { name: "الخطة الدراسية" }));
-    expect(mockNavigate).toHaveBeenLastCalledWith("/portal/owner/plan");
+    expect(mockNavigate).toHaveBeenLastCalledWith("/portal/supervisor/plan");
   });
 
   it.each<[DeviceClass, string]>([
@@ -151,8 +155,9 @@ describe("PortalLayout (T01-12)", () => {
     ["desktop", "portal-nav-side"],
   ])("places the navigation for a %s", async (device, testID) => {
     mockDevice = device;
-    mockApiRequest.mockResolvedValueOnce(sessionOf("owner"));
-    await renderPortal("owner");
+    mockApiRequest.mockResolvedValueOnce(sessionOf("supervisor"));
+    mockPath = "/portal/supervisor";
+    await renderPortal("supervisor");
     await screen.findByTestId("portal-shell");
     expect(screen.getByTestId(testID)).toBeOnTheScreen();
     expect(screen.getAllByTestId(/^portal-nav-/)).toHaveLength(1);
@@ -197,8 +202,9 @@ describe("PortalLayout (T01-12)", () => {
   });
 
   it("signs out on the server, forgets the token and returns to sign-in", async () => {
-    mockApiRequest.mockResolvedValueOnce(sessionOf("owner")).mockResolvedValueOnce(undefined);
-    await renderPortal("owner");
+    mockApiRequest.mockResolvedValueOnce(sessionOf("supervisor")).mockResolvedValueOnce(undefined);
+    mockPath = "/portal/supervisor";
+    await renderPortal("supervisor");
     await act(async () => {
       await fireEvent.press(await screen.findByRole("button", { name: "تسجيل الخروج" }));
     });
@@ -212,9 +218,9 @@ describe("PortalLayout (T01-12)", () => {
 
   it("stays signed in and says so when sign-out cannot reach the server", async () => {
     mockApiRequest
-      .mockResolvedValueOnce(sessionOf("owner"))
+      .mockResolvedValueOnce(sessionOf("supervisor"))
       .mockRejectedValueOnce(new NetworkError(new Error("offline")));
-    await renderPortal("owner");
+    await renderPortal("supervisor");
     await act(async () => {
       await fireEvent.press(await screen.findByRole("button", { name: "تسجيل الخروج" }));
     });

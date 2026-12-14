@@ -118,6 +118,20 @@ describe("access: the users list (owner only)", () => {
     assert.equal((await listAs(token, "?q=")).total, 4);
   });
 
+  it("lists the holders of one role only, for the users tabs", async () => {
+    const { token } = await ownerSession();
+    await seedUser(db.prisma, { roles: [Role.student], email: "s1@example.org" });
+    await seedUser(db.prisma, { roles: [Role.student, Role.teacher], email: "t1@example.org" });
+    await seedUser(db.prisma, { roles: [Role.supervisor], email: "v1@example.org" });
+    const emails = async (query: string) =>
+      (await listAs(token, query)).items.map(({ email }) => email);
+    assert.deepEqual(await emails("?role=student"), ["s1@example.org", "t1@example.org"]);
+    assert.deepEqual(await emails("?role=teacher"), ["t1@example.org"]);
+    assert.deepEqual(await emails("?role=supervisor"), ["v1@example.org"]);
+    assert.deepEqual(await emails("?role=teacher&q=s1"), []);
+    assert.equal((await listAs(token, "?role=owner")).total, 1);
+  });
+
   it("shows the name from Google and searches by it", async () => {
     const { token } = await ownerSession();
     const named = await seedUser(db.prisma, { roles: [Role.teacher], email: "t1@example.org" });
@@ -169,7 +183,8 @@ describe("access: the users list (owner only)", () => {
       "?pageSize=0",
       "?pageSize=101",
       `?q=${"a".repeat(255)}`,
-      "?role=owner",
+      "?role=nobody",
+      "?other=1",
     ]) {
       const response = await list(query, bearer(token));
       assert.equal(response.status, 400, query);

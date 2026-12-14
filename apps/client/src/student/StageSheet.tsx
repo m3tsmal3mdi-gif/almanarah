@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
-import { AppText, BottomSheet } from "../components";
+import { AppText, BottomSheet, Tabs } from "../components";
 import { subjectsById, type Plan, type PlanStage, type PlanSubject } from "../plan/plan";
-import { borderWidth, colors, opacity, radius, shadow, space } from "../theme/tokens";
+import { borderWidth, colors, opacity, radius, space } from "../theme/tokens";
 import { EmptyRow } from "./EmptyRow";
 import { Icon } from "./icons";
 import { termsBySubject, type StudentProgress } from "./progress";
@@ -40,7 +40,16 @@ export function StageSheet({
         <EmptyRow />
       ) : (
         <View style={styles.body}>
-          <Tabs tab={tab} onChange={setTab} />
+          <Tabs
+            items={[
+              { key: "plan", label: texts.tabPlan },
+              { key: "departments", label: texts.tabDepartments },
+              { key: "term", label: texts.tabTerm },
+            ]}
+            selected={tab}
+            onChange={setTab}
+            testIDPrefix="stage-tab"
+          />
           {tab === "plan" ? (
             <YearTables plan={plan} stage={stage} />
           ) : tab === "departments" ? (
@@ -51,38 +60,6 @@ export function StageSheet({
         </View>
       )}
     </BottomSheet>
-  );
-}
-
-export function Tabs({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
-  const items: readonly { key: Tab; label: string }[] = [
-    { key: "plan", label: texts.tabPlan },
-    { key: "departments", label: texts.tabDepartments },
-    { key: "term", label: texts.tabTerm },
-  ];
-  return (
-    <View style={styles.tabs} role="tablist">
-      {items.map((item) => {
-        const selected = item.key === tab;
-        return (
-          <Pressable
-            key={item.key}
-            role="tab"
-            aria-selected={selected}
-            accessibilityState={{ selected }}
-            testID={`stage-tab-${item.key}`}
-            onPress={() => {
-              onChange(item.key);
-            }}
-            style={[styles.tab, selected && styles.tabOn]}
-          >
-            <AppText variant="label" tone={selected ? "default" : "muted"}>
-              {item.label}
-            </AppText>
-          </Pressable>
-        );
-      })}
-    </View>
   );
 }
 
@@ -323,20 +300,6 @@ const styles = StyleSheet.create({
   pressed: { opacity: opacity.pressed },
   body: { gap: space.md },
   list: { gap: space.md },
-  tabs: {
-    flexDirection: "row",
-    backgroundColor: colors.warningSurface,
-    borderRadius: radius.lg,
-    padding: space.xs,
-    gap: space.xs,
-  },
-  tab: {
-    flex: 1,
-    alignItems: "center",
-    paddingVertical: space.sm,
-    borderRadius: radius.md,
-  },
-  tabOn: { backgroundColor: colors.surface, boxShadow: shadow.sm },
   card: {
     borderRadius: radius.lg,
     borderWidth: borderWidth.thin,

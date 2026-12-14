@@ -3,7 +3,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { NetworkError } from "../auth/api";
-import type { Role } from "../auth/roles";
+import { roleNames, type Role } from "../auth/roles";
 import { useSession, type Session } from "../auth/session";
 import { demoRole } from "../demo/demo";
 import { AppText, Screen } from "../components";
@@ -107,8 +107,9 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
   };
 
   const phone = deviceClass === "phone";
-  // The student has a single page and a menu, not a navigation bar (12-12-2026).
-  const student = role === "student";
+  // The student and the owner have a single page, ☰ and the bell, not a navigation bar
+  // (12-12-2026 and 14-12-2026).
+  const student = role === "student" || role === "owner";
   const allowed = item === null || item.roles.includes(role);
   return (
     <PortalContext.Provider value={{ role, session }}>
@@ -176,7 +177,8 @@ export function PortalLayout({ role, children }: { role: Role; children: ReactNo
                 setMenuOpen(false);
               }}
               onChoose={setModule}
-              subtitle={studentSubtitle()}
+              subtitle={role === "student" ? studentSubtitle() : roleNames[role]}
+              {...(role === "student" ? {} : { modules: ["profile"] as const })}
               onSignOut={() => {
                 leave(null);
               }}
