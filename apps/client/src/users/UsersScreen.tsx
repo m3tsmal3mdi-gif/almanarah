@@ -13,7 +13,7 @@ import {
   StatePanel,
   TextField,
 } from "../components";
-import { PortalPage as Screen } from "../portal/PortalPage";
+import { PageOrPanel, PortalPage as Screen } from "../portal/PortalPage";
 import { useDeviceClass } from "../theme/layout";
 import { borderWidth, colors, focusRing, fontFamily, radius, shadow, space } from "../theme/tokens";
 import {
@@ -74,7 +74,20 @@ export function UsersScreen() {
   return <UsersManager request={request} />;
 }
 
-function UsersManager({ request }: { request: Requester }) {
+/**
+ * The users list with search, pages, granting and revoking. `role` keeps it to one role's holders
+ * and grants that role (the tabs of the owner's users section); `embedded` shows it inside a
+ * bottom sheet, without the page around it.
+ */
+export function UsersManager({
+  request,
+  role: only,
+  embedded = false,
+}: {
+  request: Requester;
+  role?: Role;
+  embedded?: boolean;
+}) {
   const deviceClass = useDeviceClass();
   const [searchText, setSearchText] = useState("");
   const [search, setSearch] = useState("");
@@ -100,7 +113,7 @@ function UsersManager({ request }: { request: Requester }) {
     // Ignores answers to a query that is no longer the current one.
     const lifecycle = { active: true };
     setList({ status: "loading" });
-    fetchUsers({ search, page }, request)
+    fetchUsers({ search, page, ...(only === undefined ? {} : { role: only }) }, request)
       .then((result) => {
         if (!lifecycle.active) return;
         const pages = pageCount(result.total);
@@ -125,7 +138,7 @@ function UsersManager({ request }: { request: Requester }) {
     return () => {
       lifecycle.active = false;
     };
-  }, [search, page, reloads, request]);
+  }, [search, page, reloads, request, only]);
 
   const reload = () => {
     setReloads((count) => count + 1);
@@ -133,7 +146,7 @@ function UsersManager({ request }: { request: Requester }) {
   const wide = deviceClass !== "phone";
 
   return (
-    <Screen title={t.title}>
+    <PageOrPanel embedded={embedded} title={t.title}>
       <View style={[styles.toolbar, wide && styles.toolbarWide]}>
         <View style={wide ? styles.searchWide : undefined}>
           <TextField
@@ -175,6 +188,7 @@ function UsersManager({ request }: { request: Requester }) {
       <GrantSheet
         visible={granting}
         request={request}
+        {...(only === undefined ? {} : { role: only })}
         onClose={() => {
           setGranting(false);
         }}
@@ -196,7 +210,7 @@ function UsersManager({ request }: { request: Requester }) {
           reload();
         }}
       />
-    </Screen>
+    </PageOrPanel>
   );
 }
 
@@ -363,11 +377,14 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function GrantSheet({
   visible,
   request,
+  role: fixedRole,
   onClose,
   onGranted,
 }: {
   visible: boolean;
   request: Requester;
+  /** The role of the tab it was opened from, chosen already. */
+  role?: Role;
   onClose: () => void;
   onGranted: (email: string, role: Role) => void;
 }) {
@@ -381,10 +398,10 @@ function GrantSheet({
   useEffect(() => {
     if (!visible) return;
     setEmail("");
-    setRole(null);
+    setRole(fixedRole ?? null);
     setShowErrors(false);
     setFailure(null);
-  }, [visible]);
+  }, [visible, fixedRole]);
 
   const trimmed = email.trim();
   const emailError = emailPattern.test(trimmed) ? undefined : t.emailInvalid;

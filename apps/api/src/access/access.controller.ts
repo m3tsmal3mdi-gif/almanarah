@@ -47,7 +47,8 @@ export class AccessController {
   @Get("users")
   @ApiOperation({
     summary: "قائمة المستخدمين بأدوارهم وآخر دخول (المالك فقط)",
-    description: "مرتبة بالبريد، مقسمة إلى صفحات، مع بحث بجزء من البريد. للقراءة فقط.",
+    description:
+      "مرتبة بالبريد، مقسمة إلى صفحات، مع بحث بجزء من البريد وتصفية بالدور. للقراءة فقط.",
   })
   @ApiOkResponse({ type: UserPageView })
   @ApiBadRequestResponse({
@@ -57,7 +58,12 @@ export class AccessController {
   async list(@Query() query: ListUsersQuery): Promise<UserPageView> {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? USERS_PAGE_SIZE_DEFAULT;
-    const result = await this.access.listUsers({ search: query.q ?? "", page, pageSize });
+    const result = await this.access.listUsers({
+      search: query.q ?? "",
+      ...(query.role === undefined ? {} : { role: query.role }),
+      page,
+      pageSize,
+    });
     return {
       page,
       pageSize,

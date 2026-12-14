@@ -73,7 +73,7 @@ const plan = {
   ],
 };
 
-type HomeRole = "teacher" | "supervisor" | "owner";
+type HomeRole = "teacher" | "supervisor";
 
 function answer(role: HomeRole, planAnswer: unknown = plan) {
   mockApiRequest.mockImplementation((path: string) => {
@@ -114,19 +114,6 @@ describe("RoleHome (P04-01)", () => {
     mockPush.mockReset();
   });
 
-  it("shows the owner's counts from the plan, «—» for the rest, and the central departments", async () => {
-    await renderHome("owner");
-    expect(screen.getByText("مرحباً بعودتك، اسم تجريبي")).toBeTruthy();
-    expect(within(screen.getByTestId("role-banner")).getByText("واجهة المالك")).toBeTruthy();
-    expect(screen.getByText("نظرة شاملة على إدارة المعهد ومتابعة أعماله")).toBeTruthy();
-    expect(await within(screen.getByTestId("stat-subjects")).findByText("2")).toBeTruthy();
-    for (const key of ["students", "teachers", "supervisors"]) {
-      expect(within(screen.getByTestId(`stat-${key}`)).getByText("—")).toBeTruthy();
-    }
-    expect(screen.getByText("الإدارات المركزية")).toBeTruthy();
-    expect(screen.getByText("الطلاب، المدرسون، المشرفون، الحسابات والصلاحيات")).toBeTruthy();
-  });
-
   it("limits the plan to a supervisor's scope (P04-03)", () => {
     const scope = (kind: "stage" | "year" | "department", targetId: string) => ({
       id: kind,
@@ -155,16 +142,8 @@ describe("RoleHome (P04-01)", () => {
     expect(mockPush).toHaveBeenCalledWith("/portal/teacher/courses");
   });
 
-  it("leads the owner to the users and the plan pages", async () => {
-    await renderHome("owner");
-    await fireEvent.press(screen.getByTestId("section-users"));
-    expect(mockPush).toHaveBeenCalledWith("/portal/owner/users");
-    await fireEvent.press(screen.getByTestId("section-academic"));
-    expect(mockPush).toHaveBeenCalledWith("/portal/owner/plan");
-  });
-
   it("says «لا توجد بيانات» for a section not built yet, without leaving the page", async () => {
-    await renderHome("owner");
+    await renderHome("supervisor");
     await fireEvent.press(screen.getByTestId("section-reports"));
     expect(mockPush).not.toHaveBeenCalled();
     expect(screen.getAllByText("التقارير والإحصائيات").length).toBe(2);
@@ -197,7 +176,7 @@ describe("RoleHome (P04-01)", () => {
   });
 
   it("counts an empty plan as 0, not as missing", async () => {
-    await renderHome("owner", { stages: [], departments: [] });
+    await renderHome("supervisor", { stages: [], departments: [] });
     expect(await within(screen.getByTestId("stat-subjects")).findByText("0")).toBeTruthy();
     expect(within(screen.getByTestId("stat-students")).getByText("—")).toBeTruthy();
   });

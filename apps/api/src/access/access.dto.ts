@@ -80,6 +80,14 @@ export class ListUsersQuery {
   @Min(1)
   @Max(USERS_PAGE_SIZE_MAX)
   readonly pageSize?: number;
+
+  @ApiPropertyOptional({
+    enum: ROLES,
+    description: "من يحمل هذا الدور فقط، لتبويبات إدارة المستخدمين. غائباً يعرض الجميع",
+  })
+  @IsOptional()
+  @IsIn(ROLES)
+  readonly role?: Role;
 }
 
 export class UserSummaryView {

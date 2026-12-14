@@ -30,6 +30,8 @@ type Outcome =
 export interface UsersQuery {
   /** Part of the email or the name, matched without regard to case. Empty lists everyone. */
   readonly search: string;
+  /** Only the holders of this role; undefined lists everyone. */
+  readonly role?: Role;
   readonly page: number;
   readonly pageSize: number;
 }
@@ -62,15 +64,17 @@ export class AccessService {
    * (article 54), which records every sign-in; no column is added for it.
    */
   async listUsers(query: UsersQuery): Promise<UsersPage> {
-    const where: Prisma.UserWhereInput =
-      query.search === ""
+    const where: Prisma.UserWhereInput = {
+      ...(query.search === ""
         ? {}
         : {
             OR: [
               { email: { contains: escapeLike(query.search), mode: "insensitive" } },
               { name: { contains: escapeLike(query.search), mode: "insensitive" } },
             ],
-          };
+          }),
+      ...(query.role === undefined ? {} : { roles: { some: { role: query.role } } }),
+    };
     const [total, users] = await this.prisma.$transaction([
       this.prisma.user.count({ where }),
       this.prisma.user.findMany({

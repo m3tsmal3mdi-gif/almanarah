@@ -8,11 +8,14 @@ import { borderWidth, colors, fontFamily, opacity, radius, size, space } from ".
 import { Icon, type IconName } from "./icons";
 import { studentTexts, type ModuleKey } from "./student-texts";
 
-const items: readonly { key: ModuleKey; icon: IconName }[] = [
-  { key: "profile", icon: "user" },
-  { key: "attendance", icon: "attend" },
-  { key: "exams", icon: "exams" },
-];
+const icons: Record<ModuleKey, IconName> = {
+  profile: "user",
+  attendance: "attend",
+  exams: "exams",
+};
+
+/** The student's menu entries, in the supervisor's order (12-12-2026). */
+export const studentModules: readonly ModuleKey[] = ["profile", "attendance", "exams"];
 
 /**
  * The menu that opens from ☰ beside the institute's name, after the supervisor's design file:
@@ -24,8 +27,11 @@ export function StudentMenu({
   onChoose,
   onSignOut,
   subtitle,
+  modules = studentModules,
 }: {
   open: boolean;
+  /** The entries before sign-out: the owner's menu holds the profile only (14-12-2026). */
+  modules?: readonly ModuleKey[];
   onClose: () => void;
   onChoose: (module: ModuleKey) => void;
   onSignOut: () => void;
@@ -55,25 +61,27 @@ export function StudentMenu({
           </AppText>
         </View>
       </View>
-      {items.map((item, index) => (
-        <Pressable
-          key={item.key}
-          role="menuitem"
-          testID={`menu-${item.key}`}
-          onPress={() => {
-            onClose();
-            onChoose(item.key);
-          }}
-          style={({ pressed }) => [
-            styles.item,
-            index === 1 && styles.separated,
-            pressed && styles.pressed,
-          ]}
-        >
-          <Icon name={item.icon} color={colors.textMuted} />
-          <AppText style={styles.flex}>{studentTexts.modules[item.key].title}</AppText>
-        </Pressable>
-      ))}
+      {modules
+        .map((key) => ({ key, icon: icons[key] }))
+        .map((item, index) => (
+          <Pressable
+            key={item.key}
+            role="menuitem"
+            testID={`menu-${item.key}`}
+            onPress={() => {
+              onClose();
+              onChoose(item.key);
+            }}
+            style={({ pressed }) => [
+              styles.item,
+              index === 1 && styles.separated,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Icon name={item.icon} color={colors.textMuted} />
+            <AppText style={styles.flex}>{studentTexts.modules[item.key].title}</AppText>
+          </Pressable>
+        ))}
       <Pressable
         role="menuitem"
         testID="menu-sign-out"

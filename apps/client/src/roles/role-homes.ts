@@ -52,7 +52,8 @@ export interface RoleHomeTexts {
   sections: readonly Section[];
 }
 
-export const roleHomes: Record<Exclude<Role, "student">, RoleHomeTexts> = {
+/** The owner has their own panel (14-12-2026, `owner/OwnerHome`). */
+export const roleHomes: Record<Exclude<Role, "student" | "owner">, RoleHomeTexts> = {
   teacher: {
     intro: "هنا يمكنك متابعة مقرراتك وطلابك وإدارة مهامك التعليمية بكل يسر واحترافية.",
     stats: [
@@ -93,69 +94,6 @@ export const roleHomes: Record<Exclude<Role, "student">, RoleHomeTexts> = {
       { key: "reports", title: "التقارير والإحصائيات", icon: "chart", target: null },
       { key: "announcements", title: "الإعلانات والتنبيهات", icon: "bell", target: null },
       { key: "profile", title: "الملف الشخصي", icon: "user", target: "profile" },
-    ],
-  },
-  owner: {
-    intro: "نظرة شاملة على إدارة المعهد ومتابعة أعماله",
-    stats: [
-      // Counts by role follow the users list (T01-11).
-      { key: "students", label: "إجمالي الطلاب", icon: "users", source: "none" },
-      { key: "teachers", label: "المدرسون", icon: "user", source: "none" },
-      { key: "supervisors", label: "المشرفون", icon: "shield", source: "none" },
-      { key: "subjects", label: "المقررات", icon: "book", source: "plan-subjects" },
-    ],
-    sectionsTitle: "الإدارات المركزية",
-    layout: "rows",
-    sections: [
-      {
-        key: "indicators",
-        title: "لوحة المؤشرات",
-        description: "حالة المعهد، الإحصائيات، مؤشرات الأداء والتنبيهات",
-        icon: "grid",
-        target: null,
-      },
-      {
-        key: "users",
-        title: "إدارة المستخدمين",
-        description: "الطلاب، المدرسون، المشرفون، الحسابات والصلاحيات",
-        icon: "users",
-        target: { page: "users" },
-      },
-      {
-        key: "academic",
-        title: "الإدارة الأكاديمية",
-        description: "المراحل، السنوات، الفصول، المقررات والهيكل الأكاديمي",
-        icon: "layers",
-        target: { page: "plan" },
-      },
-      {
-        key: "teaching",
-        title: "الإدارة التعليمية",
-        description: "الحضور والغياب، النتائج، التقييمات ومتابعة التقدم",
-        icon: "tasks",
-        target: null,
-      },
-      {
-        key: "reports",
-        title: "التقارير والإحصائيات",
-        description: "تقارير عامة وأكاديمية وإدارية ومؤشرات الأداء",
-        icon: "chart",
-        target: null,
-      },
-      {
-        key: "announcements",
-        title: "الإعلانات والإشعارات",
-        description: "إدارة الإعلانات العامة والتنبيهات والإشعارات",
-        icon: "megaphone",
-        target: null,
-      },
-      {
-        key: "settings",
-        title: "إعدادات النظام",
-        description: "الإعدادات العامة، الصلاحيات وسجل العمليات",
-        icon: "gear",
-        target: null,
-      },
     ],
   },
 };

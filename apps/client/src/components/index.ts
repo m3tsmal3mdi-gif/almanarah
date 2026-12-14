@@ -15,4 +15,5 @@ export {
   type ScreenStatus,
   type StatePanelProps,
 } from "./Screen";
+export { Tabs, type TabItem, type TabsProps } from "./Tabs";
 export { TextField, type TextFieldProps } from "./TextField";

@@ -97,18 +97,16 @@ export function demoAnswer(
       };
     case "/v1/academic/plan":
       return { body: demoPlan };
-    case "/v1/access/users":
-      return {
-        body: {
-          items: [
-            { ...demoTeacher, roles: ["teacher"], lastSignInAt: "2026-12-10T08:00:00Z" },
-            { ...demoSupervisor, roles: ["supervisor"], lastSignInAt: null },
-          ],
-          page: 1,
-          pageSize: 20,
-          total: 2,
-        },
-      };
+    case "/v1/access/users": {
+      const all = [
+        { ...demoTeacher, roles: ["teacher"], lastSignInAt: "2026-12-10T08:00:00Z" },
+        { ...demoSupervisor, roles: ["supervisor"], lastSignInAt: null },
+      ];
+      // The owner's users tabs ask for one role's holders.
+      const only = new URLSearchParams(path.split("?")[1] ?? "").get("role");
+      const items = only === null ? all : all.filter((user) => user.roles.includes(only));
+      return { body: { items, page: 1, pageSize: 20, total: items.length } };
+    }
     case "/v1/registration/students":
       return {
         body: {

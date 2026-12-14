@@ -5,7 +5,7 @@ import { StyleSheet, View } from "react-native";
 import { ApiError, NetworkError } from "../auth/api";
 import { useSession } from "../auth/session";
 import { AppText, BottomSheet, Button, defaultStateTitles, StatePanel } from "../components";
-import { PortalPage as Screen } from "../portal/PortalPage";
+import { PageOrPanel, PortalPage as Screen } from "../portal/PortalPage";
 import { borderWidth, colors, fontFamily, radius, shadow, space } from "../theme/tokens";
 import type { Requester } from "../users/users-api";
 import {
@@ -55,7 +55,14 @@ export function RegistrationsScreen() {
   return <RegistrationsManager request={request} />;
 }
 
-function RegistrationsManager({ request }: { request: Requester }) {
+/** The waiting students; `embedded` shows them in the owner's users section, in its sheet. */
+export function RegistrationsManager({
+  request,
+  embedded = false,
+}: {
+  request: Requester;
+  embedded?: boolean;
+}) {
   const [page, setPage] = useState(1);
   const [reloads, setReloads] = useState(0);
   const [list, setList] = useState<ListState>({ status: "loading" });
@@ -118,7 +125,7 @@ function RegistrationsManager({ request }: { request: Requester }) {
   };
 
   return (
-    <Screen title={t.title}>
+    <PageOrPanel embedded={embedded} title={t.title}>
       <AppText tone="muted">{t.intro}</AppText>
       {notice === null ? null : (
         <View role="status" aria-live="polite" style={styles.notice}>
@@ -154,7 +161,7 @@ function RegistrationsManager({ request }: { request: Requester }) {
           reload();
         }}
       />
-    </Screen>
+    </PageOrPanel>
   );
 }
 
