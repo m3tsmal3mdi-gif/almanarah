@@ -14,6 +14,10 @@ import { EmptyRow } from "../student/EmptyRow";
 import { Icon, type IconName } from "../student/icons";
 import { studentTexts } from "../student/student-texts";
 import { borderWidth, colors, opacity, radius, size, space } from "../theme/tokens";
+import { SupervisionScreen } from "../supervision/SupervisionScreen";
+import { supervisionTexts } from "../supervision/supervision-texts";
+import { TeachingScreen } from "../teaching/TeachingScreen";
+import { teachingTexts } from "../teaching/teaching-texts";
 import { UsersManager } from "../users/UsersScreen";
 import { ownerTexts as t, type OwnerSectionKey } from "./owner-texts";
 
@@ -115,7 +119,14 @@ function TabContent({ tab }: { tab: TabKey }) {
     case "teachers":
       return <UsersManager key={tab} request={request} role="teacher" embedded />;
     case "supervisors":
-      return <UsersManager key={tab} request={request} role="supervisor" embedded />;
+      // The owner sets each supervisor's scope here (D-031).
+      return (
+        <View style={styles.body}>
+          <UsersManager key={tab} request={request} role="supervisor" embedded />
+          <AppText variant="heading">{supervisionTexts.title}</AppText>
+          <SupervisionScreen embedded />
+        </View>
+      );
     case "registrations":
       return <RegistrationsManager request={request} embedded />;
     case "time":
@@ -145,10 +156,17 @@ function PlanTab({ tab }: { tab: "time" | "science" }) {
               </View>
             ))
           )
-        ) : plan.departments.length === 0 ? (
-          <EmptyRow />
         ) : (
-          <DepartmentsList plan={plan} booksLabel={studentTexts.stageSheet.books} />
+          <>
+            {plan.departments.length === 0 ? (
+              <EmptyRow />
+            ) : (
+              <DepartmentsList plan={plan} booksLabel={studentTexts.stageSheet.books} />
+            )}
+            {/* The owner assigns the subjects to teachers here (D-030). */}
+            <AppText variant="heading">{teachingTexts.title}</AppText>
+            <TeachingScreen embedded />
+          </>
         )
       }
     </PlanStateView>

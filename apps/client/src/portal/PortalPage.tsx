@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { Screen, type ScreenProps } from "../components";
+import { defaultStateTitles, Screen, StatePanel, type ScreenProps } from "../components";
 import { useDeviceClass } from "../theme/layout";
 import { space } from "../theme/tokens";
 
@@ -20,17 +20,20 @@ export function PortalPage(props: Omit<ScreenProps, "edges">) {
  */
 export function PageOrPanel({
   embedded,
-  title,
   children,
-}: {
-  embedded: boolean;
-  title: string;
-  children: ReactNode;
-}) {
-  return embedded ? (
+  ...page
+}: Omit<ScreenProps, "edges"> & { embedded: boolean; children?: ReactNode }) {
+  if (!embedded) return <PortalPage {...page}>{children}</PortalPage>;
+  const status = page.status ?? "ready";
+  return status === "ready" ? (
     <View style={styles.panel}>{children}</View>
   ) : (
-    <PortalPage title={title}>{children}</PortalPage>
+    <StatePanel
+      status={status}
+      title={defaultStateTitles[status]}
+      message={page.stateMessage}
+      action={page.stateAction}
+    />
   );
 }
 

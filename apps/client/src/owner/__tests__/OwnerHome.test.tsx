@@ -108,6 +108,12 @@ beforeEach(() => {
     if (path.startsWith("/v1/registration/students")) {
       return Promise.resolve({ items: [], page: 1, pageSize: 20, total: 0 });
     }
+    if (path === "/v1/teaching/assignments") {
+      return Promise.resolve({ assignments: [], teachers: [] });
+    }
+    if (path === "/v1/supervision/scopes") {
+      return Promise.resolve({ scopes: [], supervisors: [] });
+    }
     return Promise.reject(new Error(`unexpected ${path}`));
   });
 });
@@ -147,6 +153,9 @@ describe("OwnerHome (14-12-2026)", () => {
     expect(await sheet.findByText("student@example.org")).toBeTruthy();
     await fireEvent.press(sheet.getByTestId("owner-tab-teachers"));
     expect(await sheet.findByText("teacher@example.org")).toBeTruthy();
+    await fireEvent.press(sheet.getByTestId("owner-tab-supervisors"));
+    // Each supervisor's scope is set here (D-031).
+    expect(await sheet.findByRole("heading", { name: "نطاقات الإشراف" })).toBeTruthy();
     expect(mockApiRequest).toHaveBeenCalledWith(
       expect.stringContaining("role=teacher"),
       expect.anything(),
@@ -167,6 +176,8 @@ describe("OwnerHome (14-12-2026)", () => {
     expect(await sheet.findByText("مرحلة أ")).toBeTruthy();
     await fireEvent.press(sheet.getByTestId("owner-tab-science"));
     expect(await sheet.findByText("مادة أ")).toBeTruthy();
+    // The subjects are assigned to teachers here (D-030).
+    expect(await sheet.findByRole("heading", { name: "إسناد المقررات" })).toBeTruthy();
   });
 
   it("invents nothing: finance and messages say «لا توجد بيانات»", async () => {
